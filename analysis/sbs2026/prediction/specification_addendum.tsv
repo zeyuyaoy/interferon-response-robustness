@@ -1,0 +1,6 @@
+key	value
+status	POST-SPECIFICATION ADDITION, written after specification.tsv was locked (05:37:15Z) and before any model output was inspected (no run had completed); requested by the coordinator after HCD inspection showed stimulated panel levels converge (S about 10.1-10.8) while baselines vary (B 5.1-10.5); labelled post-specification in every output
+M5	constant stimulated endpoint: S_hat = training-fold mean S per lineage (absolute variant); in the cohort-centred variant S_hat = mean_cohort(B) + training-fold mean of (S - mean_cohort(B)) per lineage, i.e. a per-cohort constant set from the predicted cohort's own baselines
+baseline_selection	unchanged: best simple baseline is chosen among M0, M1, M2 only, as locked; M5 is reported alongside and the candidates (M3, M4) are additionally compared with M5 using the same decision rule, labelled post-specification
+coupling	under M5 predicted induction R_hat = S_hat - B is a deterministic function of B (slope -1 within lineage and fold); report cor(R_hat, B) and cor(R, B) and note that its induction accuracy is inherited from S accuracy and from the R = S - B coupling, not evidence of a biological baseline effect
+specified_utc	2026-11-26T05:44:11Z

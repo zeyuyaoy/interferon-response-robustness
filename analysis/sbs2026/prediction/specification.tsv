@@ -1,0 +1,22 @@
+key	value
+status	LOCKED before any outcome (stimulated expression) value is computed; exploratory feasibility comparison, practical decision rule not a validated test; all four cohorts have already been analysed for the panel contrast, so every hold-out (HCD included) is retrospective out-of-cohort evaluation, not prospective validation
+gate	run only if feasibility.csv gate_20_donors_in_3_cohorts is TRUE (observed: 28 donors in 4 cohorts, 8/5/12/3)
+data	pseudobulk_features.rds from feasibility.R: GSE96583 ctrl vs stim (8 donors, 6 h); HIRISA separated mono/NK wells ctrl vs IFN-beta (5 donors, 21 h); HCD pooled PBS vs IFN-beta, CD14_Mono vs NK_CD56hi+NK_CD56low (12 donors, 24 h); GSE226572 0 h vs 24 h only (3 donors; other time points not used, one weight per donor)
+unit	donor x lineage (mono, nk); 56 rows; every donor contributes exactly two rows (equal donor weight)
+scale	log2(CPM + 1), CPM = 1e6 count / raw library size of that pseudobulk (all genes); computed per profile so no cross-sample preprocessing leaks; no TMM
+target	S = mean over the 10 core ISGs (analysis/inputs/core_isgs.tsv) of stimulated log2(CPM+1); B = same mean in the untreated profile; R = S - B; donor delta = R_mono - R_nk
+features	baseline-only group scores (mean log2(CPM+1) of genes present in all four cohorts): B (core), receptor IFNAR1/2, signalling JAK1/TYK2/STAT1/STAT2/IRF9, feedback USP18/SOCS1/SOCS3/ISG15, Hallmark IFN-alpha minus the 10 core genes, Hallmark IFN-gamma, identity = mean(CD14 Mono markers) - mean(NK markers); plus lineage indicator
+M0	no change: S_hat = B
+M1	lineage-specific mean induction: S_hat = B + mean_train(R | lineage)
+M2	OLS: S ~ B + lineage
+M3	ridge: S ~ lineage + standardised group scores (7); intercept and lineage unpenalised; standardisation from training fold only; closed form (glmnet absent)
+M4	ridge: S ~ lineage + PCA(k = 3) of the standardised baseline feature-gene matrix (all feature-group genes common to the four cohorts, including core genes); centring/scaling and rotation from training fold only
+lambda	grid 10^seq(-3, 3, by = 0.25); chosen by inner cross-validation inside the training fold only: inner leave-one-cohort-out for LOCO, inner leave-one-donor-out for LODO; minimum inner donor-level MAE
+validation	primary leave-one-cohort-out (4 folds); secondary leave-one-donor-out (28 folds)
+variants	absolute (primary as defined); cohort-centred: every baseline feature and B is centred by the held-out-or-training cohort's own mean of that baseline feature over its donor x lineage rows, and S is predicted as an offset from cohort-mean B (S_c = S - mean_cohort(B)); uses only baseline data of the predicted cohort, never its stimulated values
+metrics	donor-level error e_d = mean over the two lineages of |S_hat - S|; MAE = mean of e_d over donors (pooled, one weight per donor) and per held-out cohort; MAE of induction (identical to MAE of S because B is observed; reported once and noted); delta error |delta_hat - delta| per donor; directional agreement sign(delta_hat) == sign(delta) (undefined for M0); per-cohort bias mean(S_hat - S)
+uncertainty	paired donor-level differences e_d(candidate) - e_d(best simple baseline) with 95% t-interval over 28 donors and cohort-stratified donor bootstrap (2000 resamples, seed 20261126); cohort-level counts of improvement; intervals are descriptive given 4 cohorts
+best_baseline	the one of M0, M1, M2 with the lowest pooled LOCO MAE (absolute variant), chosen on the same LOCO results; that selection is a mild optimism in favour of the baseline
+decision	candidate (M3 or M4) counts as a credible gain only if all hold, LOCO absolute and checked again for cohort-centred: (a) pooled MAE <= 0.90 x best baseline; (b) lower MAE in at least 3 of 4 held-out cohorts and no held-out cohort worse by more than 10%; (c) pooled delta MAE <= 1.05 x best baseline delta MAE and directional agreement not lower; otherwise no credible gain
+not_done	no tree models, neural nets or foundation models; no tuning beyond lambda; no feature selection; no use of other GSE226572 time points; no change after seeing results
+specified_utc	2026-11-26T05:37:15Z
