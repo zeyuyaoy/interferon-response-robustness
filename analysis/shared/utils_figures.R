@@ -17,7 +17,7 @@ fig_theme <- function() ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(
 
 save_fig <- function(g, name, w, h, dir = CFG$figures_dir) {
   g <- g + fig_theme()
-  ggplot2::ggsave(file.path(dir, sprintf("%s_%s.png", substr(CFG$step, 1, 2), name)), g,
+  ggplot2::ggsave(file.path(dir, paste0(name, ".png")), g,
                   width = w, height = h, dpi = 200, bg = "white")
   ST$figs[[name]] <- g
   ST$dims[[name]] <- c(w, h)

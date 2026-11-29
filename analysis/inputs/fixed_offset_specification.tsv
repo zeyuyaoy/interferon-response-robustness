@@ -2,7 +2,7 @@ key	value
 status	formal analysis; descriptive donor-level intervals; no hypothesis test; same cohort, so not independent validation
 question	whether the sensitivity of the monocyte-NK contrast is associated with the library-size-dependent regularization of edgeR logCPM
 transformation	Y_alt[j,g] = log2(CPM[j,g] + 1), CPM[j,g] = 1e6 * C[j,g] / E[j]; offset fixed at 1 CPM for every pseudobulk profile (config fixed_offset_cpm)
-normalization	reuse eff_lib_size = lib_size * norm_factor from the primary fit (results/02_primary_estimate/normalization.csv); no refit of TMM factors, no change to filterByExpr, lineages normalized separately as in the primary
+normalization	reuse eff_lib_size = lib_size * norm_factor from the primary fit (results/primary-estimate/normalization.csv); no refit of TMM factors, no change to filterByExpr, lineages normalized separately as in the primary
 fixed_inputs	same 32 pseudobulk profiles, 8 donors, 10 core genes (analysis/inputs/core_isgs.tsv), QC rules and cell inclusion as the primary analysis
 estimand	R_dl = mean_g(Y_alt stim - Y_alt ctrl); delta_d = R_d,mono - R_d,nk; theta_alt = mean_d delta_d, donors equally weighted
 primary_identity	edgeR: Y = log2(CPM + c_L) - log2(1 + 2 kappa_L), kappa_L = p / mean_L(E), c_L = 1e6 kappa_L; the second term cancels in stim - ctrl, so primary induction = mean_g log2((CPM_stim + c_L)/(CPM_ctrl + c_L)) with c_mono = 2.52 and c_nk = 17.01 CPM at p = 2
