@@ -31,3 +31,15 @@ TMM factors estimated without IFN-linked rows
 Fixed-offset expression measurement
   analysis/inputs/fixed_offset_specification.tsv  log2(CPM + 1) with a fixed 1-CPM offset, reusing the
   primary TMM effective library sizes.
+
+Hallmark collection (all 50 sets, added 2026-11-28)
+  Source: msigdbr 26.1.1, msigdbr(species = "Homo sapiens", collection = "H"), columns gs_name and gene_symbol.
+  File:   analysis/inputs/hallmark_all.tsv (7,322 rows), sha256 77b23637914b3ef7f6c5a683b96fd7615006c7478c889f0235aca75b21340b7f
+  Used by analysis/stimulated-state/context_dependence.R as the comparator pool of coherent non-IFN programmes (spec v5 Phases 8 and 9).
+
+GSE181897 pooling matrix digitised from the authors' dissertation (added 2026-11-28)
+  Source: Hartoularos GC (2023) Increasing the Throughput of Single-cell Technologies, UCSF dissertation, Fig. 3.3B,
+          https://escholarship.org/content/qt4vk9x02j/qt4vk9x02j.pdf (PDF sha256 21cf7be319ffa443fdd46607698789e6ef10a8ced7975fd4ff646be005032816).
+  File:   analysis/inputs/gse181897_dissertation_fig3_3b.csv (384 rows: pool row, sample column, treatment), digitised by
+          median pixel colour per cell and k-means into the six legend colours; no expression or design data were used.
+  Used by analysis/stimulated-state/treatment_code_design_match.R to test every code-to-treatment mapping against the deposited design.
