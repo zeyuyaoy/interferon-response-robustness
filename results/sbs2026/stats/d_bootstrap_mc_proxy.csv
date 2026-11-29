@@ -1,0 +1,3 @@
+"proxy","B","replicates","q025_Binf","q975_Binf","q025_mean","q025_sd_empirical","q025_sd_asymptotic","q975_sd_empirical","q975_sd_asymptotic","q025_range_2.5_97.5","frac_replicates_q025_le_0","label"
+"donor-mean theta (prior 2)",200,500,-0.0732185590193913,0.234569440780094,-0.0665462904406895,0.0178124539164808,0.0187899965396091,0.00980328964123998,0.0109755570161793,"-0.104 to -0.0336",1,"exploratory_post_hoc"
+"logistic M-estimator Gamma proxy (joint TMM, fixed factors; full-data 0.210)",200,500,0.0447806037415642,0.317798017478772,0.0493779028082509,0.0192243007433155,0.0203716925912125,0.0095070917289962,0.00990880659949991,"0.0068 to 0.0816",0.02,"exploratory_post_hoc"

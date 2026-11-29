@@ -1,0 +1,5 @@
+"item","text","label"
+"sign_test","Exact sign test: H0 P(delta_d > 0) = 1/2, i.e. donor median 0; uses only signs, so Donor9's magnitude does not matter (10/12 positive, p = 0.039).","exploratory_post_hoc"
+"signflip","Exact sign-flip on the mean: H0 donor contrasts symmetric about 0; uses magnitudes, so Donor9 (-0.65) dominates (p = 0.25). The two tests ask different questions and can disagree without contradiction.","exploratory_post_hoc"
+"tost","TOST margins +-0.25 and +-0.5 log2 (fold 1.19 and 1.41) are exploratory and NOT biologically validated; equivalence at a margin holds if the 90% t-interval lies inside it.","exploratory_post_hoc"
+"estimand","All estimators target a location of the 12 donor contrasts (log2 ratio of monocyte to NK panel induction, relative RNA abundance).","exploratory_post_hoc"

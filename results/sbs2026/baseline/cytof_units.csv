@@ -1,0 +1,7 @@
+"item","value"
+"units","CyTOF dual counts, arcsinh-transformed (CATALYST/cytofWorkflow; cofactor not stated in paper, CATALYST default 5)"
+"transformation","arcsinh (asinh(x/cofactor)); values floored at 0 as supplied"
+"statistic","median per cell population per sample, as supplied by authors"
+"replicates","one donor, one experiment, one sample per condition; no technical or biological replicates"
+"donor_link_across_time_points","not stated; each time course is one experiment with one unnamed donor; 15 min, 90 min and 24 h may be different donors"
+"n_unique_unit_strings","1"

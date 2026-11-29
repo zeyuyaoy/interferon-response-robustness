@@ -1,0 +1,11 @@
+"gene_set","source","n_symbols"
+"panel_10","analysis/inputs/core_isgs.tsv",10
+"hallmark_ifna_minus_panel_88","analysis/hallmark/eligible_genes.tsv (in_core FALSE)",88
+"hallmark_ifng_200","analysis/inputs/hallmark_ifng.tsv",200
+"hallmark_ifng_minus_ifna","hallmark_ifng minus hallmark_ifna and panel",124
+"housekeeping_10","fixed list (as in HIRISA batch analysis)",10
+"tnfa_nfkb","msigdbr 26.1.1 HALLMARK_TNFA_SIGNALING_VIA_NFKB minus IFN-linked",171
+"inflammatory","msigdbr 26.1.1 HALLMARK_INFLAMMATORY_RESPONSE minus IFN-linked",158
+"upr","msigdbr 26.1.1 HALLMARK_UNFOLDED_PROTEIN_RESPONSE minus IFN-linked",110
+"hypoxia","msigdbr 26.1.1 HALLMARK_HYPOXIA minus IFN-linked",192
+"uv_up","msigdbr 26.1.1 HALLMARK_UV_RESPONSE_UP minus IFN-linked",148

@@ -1,0 +1,9 @@
+"variant","model","baseline","post_specification","a_mae_10pct","b_cohort_consistent","c_delta_ok","credible_gain"
+"absolute","M3","M2",FALSE,FALSE,FALSE,FALSE,FALSE
+"absolute","M4","M2",FALSE,FALSE,FALSE,TRUE,FALSE
+"centred","M3","M2",FALSE,FALSE,TRUE,FALSE,FALSE
+"centred","M4","M2",FALSE,FALSE,FALSE,TRUE,FALSE
+"absolute","M3","M5",TRUE,FALSE,FALSE,FALSE,FALSE
+"absolute","M4","M5",TRUE,FALSE,FALSE,FALSE,FALSE
+"centred","M3","M5",TRUE,FALSE,FALSE,FALSE,FALSE
+"centred","M4","M5",TRUE,FALSE,FALSE,FALSE,FALSE

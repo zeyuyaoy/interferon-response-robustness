@@ -1,0 +1,6 @@
+"check","pass","value"
+"CyTOF delta = D_S - D_B equals tabulated mono_minus_nk_delta (4 dp rounding)",TRUE,"0.000100000000000322"
+"15 min mono pSTAT1 delta = +2.71",TRUE,"2.71145088997973"
+"15 min CD56lo NK pSTAT1 delta = +2.49",TRUE,"2.48645412840632"
+"90 min and 24 h: mono-minus-NK pSTAT1 delta < 0 in 11 of 12 CD56lo/hi comparisons; exception 24 h 25 U/mL CD56lo +0.006",TRUE,"-0.579 to 0.0059"
+"mono pSTAT1 baseline 2.3-2.7 at 90 min and 24 h",TRUE,"15 min 1.7655; 90 min 2.7168; 24 h 2.2578"

@@ -1,0 +1,5 @@
+"target","matching","quantity","ref_q025","ref_median","ref_q975","ref_max"
+"hallmark_ifna_minus_panel_88","mean_both_lineages","random_panel_D_B_sep_minus_fresh",-0.289801204080744,-0.0284824125297288,0.211970519945245,0.507645697929515
+"panel_10","mean_both_lineages","random_panel_D_B_sep_minus_fresh",-0.687930322469352,0.0449570759284307,0.581648612454534,1.44717589065108
+"hallmark_ifna_minus_panel_88","nk_only","random_panel_D_B_sep_minus_fresh",-0.562874132343315,-0.293517544817751,-0.0159721262819353,0.140262162861845
+"panel_10","nk_only","random_panel_D_B_sep_minus_fresh",-1.20973478831409,-0.278066047740058,0.413541047131827,0.816292578935215
