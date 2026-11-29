@@ -22,8 +22,8 @@ Here $D_{S,d}$ and $D_{B,d}$ are the stimulated and untreated monocyte-minus-NK 
 
 $$
 \begin{aligned}
-C &= \log_2\!\left(\frac{\operatorname{Var}(B)}{\operatorname{Var}(S_\beta)}\right), \\
-L &= \log_2\!\left(\frac{\operatorname{Var}(S_{\mathrm{R848}})}{\operatorname{Var}(S_\beta)}\right).
+C &= \log_2\!\left(\frac{\mathrm{Var}(B)}{\mathrm{Var}(S_\beta)}\right), \\
+L &= \log_2\!\left(\frac{\mathrm{Var}(S_{\mathrm{R848}})}{\mathrm{Var}(S_\beta)}\right).
 \end{aligned}
 $$
 
