@@ -1,0 +1,10 @@
+key	value
+status	LOCKED; subtype and composition sensitivity of the monocyte-NK contrast; written after tabulating HIRISA NK-well l2 label counts and before any subtype expression value or contrast
+cohorts	Human Cytokine Dictionary (authors' CD14_Mono, CD16_Mono, Mono, NK_CD56hi, NK_CD56low); HIRISA GSE306664 depositors' Azimuth celltype.l2 (CD14 Mono, CD16 Mono in monocyte wells; NK, NK_CD56bright in NK wells; NK Proliferating and non-NK labels excluded); GSE96583 and GSE226572 not analysed (no NK subtype labels at adequate resolution)
+annotation	labels used as supplied; no re-annotation with IFN-responsive genes; labels were assigned on stimulated cells too, a stated limitation; descriptive marker check of CD14, FCGR3A, NCAM1, GNLY, XCL1 log2(CPM+1) in PBS profiles
+contrasts	CD14 mono vs all NK (primary); CD14 vs CD56-bright/hi NK; CD14 vs CD56-dim/low NK (HIRISA: l2 NK); CD16 mono vs all NK; all monocytes (CD14 + CD16) vs all NK; each under prior 2 and log2(CPM+1); per-subtype TMM
+eligibility	donor included in a contrast if all 4 groups have >= 20 cells; donor counts reported per contrast
+standardization	linear-scale profile x_l = sum_k w_lk CPM_lk with CPM from raw library sizes; identical weights for control and stimulated profiles; weights (a) cohort-level control cell fractions, (b) donor-specific control cell fractions, (c) cohort-level control UMI shares (transcript contribution); the aggregate comparator is the count-sum profile, i.e. condition-specific UMI-share weights; transform log2(x + c) with c = 1 CPM and with c_L = 2e6 / mean effective library of the aggregate lineage; contrast recomputed from standardized profiles; absent subtypes are not extrapolated (donor dropped)
+composition	control and stimulated subtype cell fractions per donor reported descriptively; not interpreted as differentiation or transition
+interpretation	change between aggregate and standardized theta quantifies sensitivity to composition weighting, not a causal decomposition; a contrast whose sign is preserved across subtype definitions and weighting schemes is reported as composition-robust
+specified_utc	2026-11-26T04:12:20Z

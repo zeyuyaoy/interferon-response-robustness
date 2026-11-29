@@ -34,5 +34,13 @@ PY="${PEREZ_PYTHON:-.venv-perez/bin/python}"
 if [ ! -x "$PY" ]; then python3.12 -m venv .venv-perez && .venv-perez/bin/pip install -q -r analysis/synthesis/sle-bound/requirements.txt; PY=.venv-perez/bin/python; fi
 echo "== $(date -u +%H:%M:%S) $PY analysis/synthesis/sle-bound/fetch.py"; "$PY" -I analysis/synthesis/sle-bound/fetch.py
 run analysis/synthesis/sle-bound/sle_bound.R
+python3 -I analysis/cytokine-dictionary/download.py
+run analysis/count-model/tests/test_synthetic.R
+run analysis/cytokine-dictionary/analysis.R
+run analysis/subtypes/subtype.R
+E=cache/signalling/europepmc; [ -f "$E/supp.zip" ] || { mkdir -p "$E"; curl -fsSL "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13172048/supplementaryFiles" -o "$E/supp.zip"; unzip -oq "$E/supp.zip" -d "$E/supp"; }
+shasum -a 256 -c analysis/signalling/inputs.sha256
+python3 -I analysis/signalling/extract.py
+CM_NBOOT="${CM_NBOOT:-200}" CM_CORES="${CM_CORES:-6}" run analysis/count-model/count_model.R
 if grep -rlq -- "-dirty" results --include="*.csv" --include="*.tsv" --include="*.txt" 2>/dev/null && grep -rhoE "[0-9]{8}T[0-9]{6}Z-[0-9a-f]+-dirty" results | grep -q "$(git rev-parse --short HEAD)-dirty"; then echo "a run at HEAD was marked dirty" >&2; exit 1; fi
 echo "== done $(git rev-parse --short HEAD)"

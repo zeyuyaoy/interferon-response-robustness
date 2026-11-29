@@ -1,0 +1,12 @@
+key	value
+status	LOCKED; methodological triangulation of the panel contrast with a count-based estimator; GSE96583, HIRISA and GSE226572 have already been analysed, so this is not prospective validation; written before any count-model fit
+cohorts	GSE96583 (8 donors, ctrl vs stim, 6 h); HIRISA GSE306664 (5 donors, ctrl vs IFN-beta, 21 h, separated cells); Human Cytokine Dictionary (12 donors, pooled PBS vs IFN-beta, 24 h); GSE226572 (3 donors) 4 h vs 0 h and 24 h vs 0 h fitted separately, descriptive only
+inputs	the same donor x lineage x condition pseudobulks and cell inclusion rules as the existing analyses (hallmark/scripts/hallmark.R loaders; cytokine_dictionary specification for HCD)
+model	C_dglc ~ NB(mu, phi_g); log mu = log(E_dlc) + alpha_dgl + beta_g c + gamma_g [l = mono] c; design model.matrix(~ 0 + block + stim + stim:mono) with block = donor:lineage; full column rank and residual df = 2n - 2 checked; gamma_g in log2 units, positive = greater monocyte induction
+normalization	primary: TMM over all samples of the cohort on the filtered genome-wide matrix; sensitivity: TMM within lineage; note that any factor constant within donor x lineage is absorbed by alpha, so gamma depends only on within-block control/stimulated factor ratios
+filtering	filterByExpr(group = lineage:condition) genome-wide; panel genes failing the filter are reported as not estimable, with a sensitivity that forces them in
+fit	estimateDisp(robust = TRUE); glmQLFit(robust = TRUE); glmQLFTest on stim:mono; SE = |logFC| / sqrt(F), Wald-type 95% interval on df.total; BH FDR within the 10 panel genes per cohort; report common dispersion, prior df, residual df, genes retained
+aggregate	Gamma_panel = mean over the 10 genes of gamma_g; donor cluster bootstrap (200 resamples, seed 20261126, duplicated donors relabelled as distinct blocks, refit each time) for GSE96583, HIRISA and HCD; leave-one-donor-out refits; no bootstrap for GSE226572 (3 donors)
+comparison	gamma_g against theta_g (prior 2 and log2(CPM+1)) per gene and cohort; agreement is triangulation, disagreement prompts estimand examination; the count model is not treated as superior
+confounding	GSE96583 stimulation is aliased with processing pool; HIRISA preparation is aliased with Flex batch; neither is adjusted for; non-identifiable adjustments are not fitted
+specified_utc	2026-11-26T04:12:20Z
