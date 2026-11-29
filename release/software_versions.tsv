@@ -102,6 +102,7 @@ png	0.1-9	R 4.6.0; aarch64-apple-darwin23; 2026-04-25 15:50:44 UTC; unix
 progressr	1.1.0	R 4.6.1; ; 2026-10-18 22:57:15 UTC; unix
 purrr	1.2.2	R 4.6.0; aarch64-apple-darwin23; 2026-04-25 11:14:29 UTC; unix
 R6	2.6.1	R 4.6.0; ; 2026-04-25 15:39:09 UTC; unix
+ragg	1.5.2	R 4.6.0; aarch64-apple-darwin23; 2026-04-25 23:22:07 UTC; unix
 RANN	2.6.3	R 4.6.1; aarch64-apple-darwin23; 2026-08-24 08:29:28 UTC; unix
 rappdirs	0.3.4	R 4.6.0; aarch64-apple-darwin23; 2026-04-25 09:27:56 UTC; unix
 RColorBrewer	1.1-3	R 4.6.0; ; 2026-04-25 15:40:08 UTC; unix
@@ -145,7 +146,9 @@ stringi	1.8.9	R 4.6.1; aarch64-apple-darwin23; 2026-08-04 18:11:06 UTC; unix
 stringr	1.6.0	R 4.6.0; ; 2026-04-25 11:14:29 UTC; unix
 SummarizedExperiment	1.42.0	R 4.6.0; ; 2026-04-29 05:03:04 UTC; unix
 survival	3.8-12	R 4.6.2; aarch64-apple-darwin23; 2026-10-29 22:48:29 UTC; unix
+svglite	2.2.2	R 4.6.0; aarch64-apple-darwin23; 2026-04-26 02:23:12 UTC; unix
 sys	3.4.3	R 4.6.0; aarch64-apple-darwin23; 2026-04-25 15:48:55 UTC; unix
+systemfonts	1.3.2	R 4.6.0; aarch64-apple-darwin23; 2026-04-25 23:16:44 UTC; unix
 tcltk	4.6.2	R 4.6.2; aarch64-apple-darwin23; 2026-10-29 22:47:48 UTC; unix
 tibble	3.3.1	R 4.6.0; aarch64-apple-darwin23; 2026-04-26 05:14:40 UTC; unix
 tidyr	1.3.2	R 4.6.0; aarch64-apple-darwin23; 2026-04-26 15:50:18 UTC; unix
