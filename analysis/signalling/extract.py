@@ -96,7 +96,7 @@ assert values, "no values extracted"
 assert all(v["n_cells"] != "" for v in values), "missing cell counts"
 OUT.mkdir(parents=True, exist_ok=True)
 with open(OUT / "signalling_values.csv", "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(values[0]))
+    w = csv.DictWriter(f, fieldnames=list(values[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(values)
 
@@ -117,7 +117,7 @@ with open(OUT / "signalling_metadata.tsv", "w", newline="") as f:
     rows = list(meta.values())
     for m in rows:
         m["concentrations_U_per_ml"] = ";".join(str(c) for c in sorted(m["concentrations_U_per_ml"]))
-    w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t")
+    w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
 
@@ -146,7 +146,7 @@ for (duration, lineage, protein, cond, conc), v in idx.items():
 order = {"15 min": 0, "90 min": 1, "24 h": 2}
 comp.sort(key=lambda c: (order[c["duration"]], c["concentration_U_per_ml"], c["protein"], c["nk_lineage"]))
 with open(OUT / "mono_vs_nk_comparison.tsv", "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(comp[0]), delimiter="\t")
+    w = csv.DictWriter(f, fieldnames=list(comp[0]), delimiter="\t", lineterminator="\n")
     w.writeheader()
     w.writerows(comp)
 

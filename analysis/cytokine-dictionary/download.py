@@ -109,7 +109,7 @@ def main():
                          retrieved_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
         print(w, e["usize"], flush=True)
     with open(MANIFEST, "w", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter="\t")
+        wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n")
         wr.writeheader()
         wr.writerows(rows)
 
