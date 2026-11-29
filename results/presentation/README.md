@@ -11,7 +11,7 @@ Rscript analysis/presentation/fig_publication.R
 Rscript analysis/presentation/test_publication.R
 ```
 
-[Figure code](../../analysis/presentation/fig_publication.R) · [Shared style](../../analysis/presentation/utils_publication.R) · [Reproducibility](../../reports/synthesis_reproducibility.md)
+[Figure code](../../analysis/presentation/fig_publication.R) · [Shared style](../../analysis/presentation/utils_publication.R)
 
 #### Conventions
 
@@ -49,8 +49,6 @@ The [poster collection](collections/poster/hic2026.svg) shows **a** the inductio
 | 5 | [Observed whole-blood scores](individual/convergence/whole_blood_scores.svg) |
 | 6 | [Signalling schematic](individual/signalling/ifn_route_schematic.svg). Solid arrows show established IFNAR and TLR7/8 steps. The dashed arrow denotes a hypothesised relay to NK cells. |
 | 9 | [Lineage difference decomposition](individual/baseline/lineage_difference_decomposition.svg) |
-
-[Poster text and talk](../../reports/sbs2026_presentation.md)
 
 #### Additional individual figures
 
