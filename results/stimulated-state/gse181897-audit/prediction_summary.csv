@@ -1,0 +1,4 @@
+"statistic","value"
+"rows",27
+"cor(C, log rmse_induction/rmse_endpoint)",0.964131605450583
+"cor(slope, sqerr_endpoint_minus_ols)",0.322382666056667

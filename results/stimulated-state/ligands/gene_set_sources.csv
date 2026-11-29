@@ -1,0 +1,6 @@
+"gene_set","source","n_listed","n_used"
+"panel_10","analysis/inputs/core_isgs.tsv (predefined)",10,10
+"hallmark_ifna_minus_panel","analysis/hallmark/eligible_genes.tsv (MSigDB Hallmark IFN-alpha, panel removed)",88,86
+"hallmark_ifng_200","analysis/inputs/hallmark_ifng.tsv (MSigDB Hallmark IFN-gamma)",200,176
+"ifng_only","Hallmark IFN-gamma minus Hallmark IFN-alpha and panel",124,101
+"ifna_ifng_shared","Hallmark IFN-gamma intersect IFN-alpha, panel removed",68,67

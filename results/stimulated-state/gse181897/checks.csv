@@ -1,0 +1,8 @@
+"check","value"
+"donors >=10 cells ctrl+IFN-beta, viability >=50",39
+"donors >=10 cells ctrl+IFN-beta+IFN-gamma, viability >=50",37
+"donors excluded by viability (>=10 cells ctrl+IFN-beta)",2
+"median cells per mono profile",54
+"median cells per NK profile",24
+"median NK library size (UMI)",166110
+"OLS identity max error",3.33066907387547e-16

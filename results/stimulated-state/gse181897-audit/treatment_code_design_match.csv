@@ -1,0 +1,11 @@
+"pool_order","mapping","donors_exact","permutations_tested","second_best"
+"figure rows = pools 0-11","A=TNFa,B=IFNb,C=Unstim,G=IFNg,P=PMA/I,R=R848",63,1440,3
+"figure rows reversed","A=IFNb,B=TNFa,C=PMA/I,G=R848,P=Unstim,R=IFNg",3,1440,3
+"figure rows reversed","A=R848,B=IFNg,C=Unstim,G=IFNb,P=PMA/I,R=TNFa",2,1440,3
+"figure rows reversed","A=R848,B=Unstim,C=IFNb,G=IFNg,P=PMA/I,R=TNFa",2,1440,3
+"figure rows reversed","A=TNFa,B=IFNg,C=Unstim,G=IFNb,P=R848,R=PMA/I",2,1440,3
+"figure rows reversed","A=TNFa,B=R848,C=IFNb,G=PMA/I,P=Unstim,R=IFNg",2,1440,3
+"figure rows reversed","A=TNFa,B=Unstim,C=IFNb,G=IFNg,P=PMA/I,R=R848",2,1440,3
+"figure rows reversed","A=TNFa,B=Unstim,C=PMA/I,G=R848,P=IFNg,R=IFNb",2,1440,3
+"figure rows reversed","A=Unstim,B=PMA/I,C=TNFa,G=R848,P=IFNb,R=IFNg",2,1440,3
+"figure rows reversed","A=IFNb,B=PMA/I,C=TNFa,G=Unstim,P=R848,R=IFNg",1,1440,3

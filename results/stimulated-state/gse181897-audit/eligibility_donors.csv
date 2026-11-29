@@ -1,0 +1,65 @@
+"donor","ifn_beta","ifn_gamma","control_viability"
+"0","C nk cells=7; B nk cells=8","C nk cells=7; B nk cells=8",83.6
+"1","eligible","eligible",79.8
+"10","C mono cells=1; B mono cells=2; B nk cells=3; control viability 49.5","C mono cells=1; B mono cells=2; B nk cells=3; G mono cells=1; control viability 49.5",49.5
+"11","B nk cells=6","B nk cells=6",69.3
+"12","eligible","eligible",90.6
+"13","eligible","eligible",63.5
+"14","eligible","eligible",87.8
+"15","C mono cells=4; B mono cells=8","C mono cells=4; B mono cells=8; G mono cells=7",53
+"16","eligible","eligible",84.1
+"17","eligible","eligible",78.4
+"18","C nk cells=3; B nk cells=1; control viability 46.3","C nk cells=3; B nk cells=1; G nk cells=2; control viability 46.3",46.3
+"19","C mono cells=2; C nk cells=4; B mono cells=5; B nk cells=2","C mono cells=2; C nk cells=4; B mono cells=5; B nk cells=2; G mono cells=1; G nk cells=3",62.6
+"2","eligible","eligible",80.5
+"20","B nk cells=9","B nk cells=9",59.3
+"21","eligible","eligible",81
+"22","eligible","eligible",73
+"23","C mono cells=0; C nk cells=0; B mono cells=0; B nk cells=0; control viability missing","C mono cells=0; C nk cells=0; B mono cells=0; B nk cells=0; G mono cells=0; G nk cells=0; control viability missing",NA
+"24","eligible","eligible",75.6
+"25","eligible","eligible",61.4
+"26","C nk cells=9","C nk cells=9",86.8
+"27","eligible","eligible",89.4
+"28","C nk cells=5","C nk cells=5",78.9
+"29","eligible","eligible",85.3
+"3","eligible","eligible",85
+"30","eligible","eligible",84.3
+"31","eligible","eligible",79.2
+"32","B nk cells=9","B nk cells=9",77.4
+"33","C nk cells=3","C nk cells=3",68.7
+"34","eligible","eligible",85
+"35","eligible","eligible",74.2
+"36","eligible","eligible",85.4
+"37","eligible","G nk cells=9",85.4
+"38","C mono cells=1; C nk cells=5; B mono cells=0; B nk cells=0","C mono cells=1; C nk cells=5; B mono cells=0; B nk cells=0; G mono cells=0; G nk cells=7",65.8
+"39","C nk cells=1; B mono cells=9; B nk cells=6","C nk cells=1; B mono cells=9; B nk cells=6; G nk cells=1",71.2
+"4","eligible","eligible",70.8
+"40","eligible","eligible",84.6
+"41","eligible","eligible",73.3
+"42","C nk cells=7; B nk cells=3","C nk cells=7; B nk cells=3",79.6
+"43","eligible","eligible",76.5
+"44","B nk cells=6","B nk cells=6; G nk cells=6",58.9
+"45","eligible","eligible",81.9
+"46","eligible","eligible",73.7
+"47","control viability 49.3","control viability 49.3",49.3
+"48","eligible","eligible",76.4
+"49","eligible","eligible",85
+"5","B mono cells=0; B nk cells=0","B mono cells=0; B nk cells=0",86.1
+"50","C mono cells=1; C nk cells=6; B mono cells=3","C mono cells=1; C nk cells=6; B mono cells=3; G mono cells=3; G nk cells=3",57.3
+"51","C mono cells=2; C nk cells=1; B mono cells=0; B nk cells=2; control viability 32.4","C mono cells=2; C nk cells=1; B mono cells=0; B nk cells=2; G mono cells=0; G nk cells=1; control viability 32.4",32.4
+"52","control viability 30.0","G mono cells=9; control viability 30.0",30
+"53","eligible","eligible",82.3
+"54","C nk cells=5; B nk cells=3","C nk cells=5; B nk cells=3; G nk cells=8",85.1
+"55","eligible","eligible",87.2
+"56","eligible","eligible",82.9
+"57","C mono cells=3; C nk cells=8","C mono cells=3; C nk cells=8; G mono cells=4; G nk cells=6",55
+"58","eligible","eligible",81.3
+"59","eligible","eligible",71.3
+"6","eligible","eligible",68.4
+"60","eligible","eligible",69.5
+"61","eligible","eligible",78.3
+"62","C mono cells=1; C nk cells=0; B mono cells=0; B nk cells=1; control viability 34.6","C mono cells=1; C nk cells=0; B mono cells=0; B nk cells=1; G mono cells=0; G nk cells=0; control viability 34.6",34.6
+"63","C nk cells=5; B nk cells=5","C nk cells=5; B nk cells=5; G nk cells=9",57.7
+"7","eligible","eligible",87.2
+"8","eligible","G nk cells=8",65.3
+"9","eligible","eligible",87.3

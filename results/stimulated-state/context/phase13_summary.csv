@@ -1,0 +1,3 @@
+"lineage","genes","genes_abs_diff_lt_0_5","genes_L_positive","hallmark_minus_panel_L","hallmark_minus_panel_L_lo","hallmark_minus_panel_L_hi","hallmark_minus_panel_tost_p"
+"mono",10,1,10,3.71413631554469,1.88211226471995,5.00541622228197,0.99680192221665
+"nk",10,10,10,2.85548429991148,1.71298879724919,4.03467898272154,6.64518993146088e-13

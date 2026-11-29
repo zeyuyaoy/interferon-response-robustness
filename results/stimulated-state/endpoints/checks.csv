@@ -1,0 +1,8 @@
+"check","value","target","pass"
+"frozen theta GSE96583",1.83436592743764,1.834366,TRUE
+"frozen theta HIRISA_separated",-4.60880389440852,-4.608804,TRUE
+"frozen theta GSE226572_4h",-0.173376799997997,-0.173377,TRUE
+"frozen theta GSE226572_24h",0.381745297546779,0.381745,TRUE
+"frozen theta HCD",0.0973892723911913,0.097,TRUE
+"OLS identity slope(delta~D_B) = slope(D_S~D_B) - 1",8.88178419700125e-16,0,TRUE
+"HCD wells: 12 donors x 6 wells",72,72,TRUE

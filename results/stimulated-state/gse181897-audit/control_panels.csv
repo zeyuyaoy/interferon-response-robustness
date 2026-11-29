@@ -1,0 +1,7 @@
+"lineage","family","min_candidates","median_candidates","draws","observed_C","ctrl_median","ctrl_q95","ctrl_max","percentile_observed","mc_se","family_label"
+"mono","K1",73,184.5,2000,4.36421805878953,-0.0100484061050023,0.937868973688581,2.00872260614334,1,0,"baseline-abundance matched"
+"mono","K2",3,8,2000,4.36421805878953,-0.00404149950478097,0.746355188786014,1.47380555441213,1,0,"abundance + baseline-variance matched"
+"mono","K3",0,4,0,4.36421805878953,NA,NA,NA,NA,NA,"IFN-beta induction matched (response-conditioned)"
+"nk","K1",7,181,2000,3.86962364100168,0.521415332268892,1.43848659067682,2.41207040887907,1,0,"baseline-abundance matched"
+"nk","K2",5,33,2000,3.86962364100168,0.755150371807027,1.67978196171515,2.88967739068989,1,0,"abundance + baseline-variance matched"
+"nk","K3",1,1,2000,3.86962364100168,2.027526594958,2.57808765096157,2.70858289106967,1,0,"IFN-beta induction matched (response-conditioned)"

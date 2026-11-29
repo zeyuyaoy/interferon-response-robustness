@@ -1,0 +1,8 @@
+"quantity","value"
+"var D_B (mono-NK, untreated)",0.509788505015018
+"var D_S (mono-NK, IFN-beta)",0.0296466685452437
+"log2 var ratio D_B/D_S",4.10395694256627
+"mean |S_mono - S_nk|",0.854315749046937
+"mean |B_mono - B_nk|",0.810130754300392
+"KS distance mono vs nk, untreated",0.487179487179487
+"KS distance mono vs nk, IFN-beta",1

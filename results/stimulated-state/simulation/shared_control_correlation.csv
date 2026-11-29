@@ -1,0 +1,3 @@
+"statistic","median","q025","q975","note"
+"cor_delta1_delta2",0.705556667784418,0.237688937003264,0.908071332791074,"two independent stimulated endpoints sharing one untreated measurement; no true association"
+"cor_DS1_DS2",0.011422885294081,-0.585835506174361,0.570718166350965,"two independent stimulated endpoints sharing one untreated measurement; no true association"

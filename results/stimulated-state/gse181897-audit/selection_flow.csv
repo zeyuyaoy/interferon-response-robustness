@@ -1,0 +1,7 @@
+"step","n"
+"donors in GEO series",64
+"donors with any C and B cells",61
+">=10 cells mono+NK in C and B",41
+"...and control viability >=50 (IFN-beta primary)",39
+">=10 cells mono+NK in C, B and G",38
+"...and control viability >=50 (IFN-gamma)",37

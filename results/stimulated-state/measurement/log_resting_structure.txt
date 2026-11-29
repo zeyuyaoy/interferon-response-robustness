@@ -1,0 +1,191 @@
+Warning messages:
+1: In ifelse(bs[1, ] > 0 & bs[2, ] > 0, log2(bs[1, ]/bs[2, ]), NA) :
+  NaNs produced
+2: In ifelse(bs[1, ] > 0 & bs[2, ] > 0, log2(bs[1, ]/bs[2, ]), NA) :
+  NaNs produced
+3: In ifelse(bs[1, ] > 0 & bs[2, ] > 0, log2(bs[1, ]/bs[2, ]), NA) :
+  NaNs produced
+4: In ifelse(bs[1, ] > 0 & bs[2, ] > 0, log2(bs[1, ]/bs[2, ]), NA) :
+  NaNs produced
+5: In ifelse(bs[1, ] > 0 & bs[2, ] > 0, log2(bs[1, ]/bs[2, ]), NA) :
+  NaNs produced
+6: In ifelse(bs[1, ] > 0 & bs[2, ] > 0, log2(bs[1, ]/bs[2, ]), NA) :
+  NaNs produced
+                        lineage  normalisation fraction seeds C_shared_median
+mono.library_only.0.3      mono   library_only      0.3     3        4.529569
+nk.library_only.0.3          nk   library_only      0.3     3        2.913676
+mono.partition_tmm.0.3     mono  partition_tmm      0.3     3        4.436131
+nk.partition_tmm.0.3         nk  partition_tmm      0.3     3        3.329386
+mono.shared_full_nf.0.3    mono shared_full_nf      0.3     3        4.142782
+nk.shared_full_nf.0.3        nk shared_full_nf      0.3     3        4.185471
+mono.library_only.0.5      mono   library_only      0.5     3        4.362673
+nk.library_only.0.5          nk   library_only      0.5     3        3.016309
+mono.partition_tmm.0.5     mono  partition_tmm      0.5     3        4.262616
+nk.partition_tmm.0.5         nk  partition_tmm      0.5     3        3.539023
+mono.shared_full_nf.0.5    mono shared_full_nf      0.5     3        4.146530
+nk.shared_full_nf.0.5        nk shared_full_nf      0.5     3        4.177198
+                        C_shared_min C_shared_max undefined donors_lost_max
+mono.library_only.0.3       4.198207     4.552503         0               0
+nk.library_only.0.3         2.910703     3.359668         0               0
+mono.partition_tmm.0.3      4.293366     4.526822         0               0
+nk.partition_tmm.0.3        3.072334     3.340963         0               0
+mono.shared_full_nf.0.3     4.060305     4.280260         0               0
+nk.shared_full_nf.0.3       3.943569     4.333128         0               0
+mono.library_only.0.5       4.152770     4.426907         0               0
+nk.library_only.0.5         2.914491     3.173849         0               0
+mono.partition_tmm.0.5      4.036384     4.654630         0               0
+nk.partition_tmm.0.5        3.212878     3.564806         0               0
+mono.shared_full_nf.0.5     3.923532     4.212519         0               0
+nk.shared_full_nf.0.5       4.044763     4.468172         0               0
+                        shared_fraction_ctrl shared_fraction_stim
+mono.library_only.0.3              0.7838504            0.7094555
+nk.library_only.0.3                0.5987326            1.1397663
+mono.partition_tmm.0.3             0.7414343            0.6925033
+nk.partition_tmm.0.3               0.5807809            0.9228921
+mono.shared_full_nf.0.3            0.7424973            0.8167603
+nk.shared_full_nf.0.3              0.6013401            0.5020737
+mono.library_only.0.5              0.7362424            0.7647804
+nk.library_only.0.5                0.5680857            1.0263307
+mono.partition_tmm.0.5             0.7155847            0.7677967
+nk.partition_tmm.0.5               0.5755837            0.7238176
+mono.shared_full_nf.0.5            0.7144736            0.8535269
+nk.shared_full_nf.0.5              0.5714374            0.4617210
+  lineage clusters    C_obs C_obs_lo C_obs_hi C_shared C_shared_lo C_shared_hi
+1    mono       12 4.364218 3.562542 5.170361 3.877332    2.498291    4.906101
+2      nk       12 3.869624 3.196642 4.512946 3.980309    2.886941    6.295725
+  C_shared_undefined
+1              0.000
+2              0.005
+   lineage programme cond       donors var_programme genewise_term
+1     mono  panel_10    C          D10    0.69896030   0.096750008
+2     mono  panel_10    B          D10    0.03393845   0.006833017
+3     mono  panel_10    C C+B+R common    0.70576400   0.096104840
+4     mono  panel_10    B C+B+R common    0.02845276   0.006371446
+5     mono  panel_10    R C+B+R common    0.55969276   0.067380846
+26      nk  panel_10    C          D10    0.29019776   0.057499886
+27      nk  panel_10    B          D10    0.01985278   0.006702686
+28      nk  panel_10    C C+B+R common    0.30320598   0.060249747
+29      nk  panel_10    B C+B+R common    0.02031210   0.006791503
+30      nk  panel_10    R C+B+R common    0.15129575   0.021504552
+   covariance_term shared_programme shared_genewise shared_covariance
+1       0.60221029       0.44668607     0.050525375       0.396160699
+2       0.02710543       0.03039550     0.005903464       0.024492035
+3       0.60965915       0.50524888     0.056506671       0.448742206
+4       0.02208131       0.02468891     0.005423051       0.019265859
+5       0.49231191       0.54795873     0.062784248       0.485174485
+26      0.23269788       0.16100745     0.019948533       0.141058914
+27      0.01315009       0.01020125     0.003212344       0.006988906
+28      0.24295624       0.17171429     0.022102785       0.149611502
+29      0.01352060       0.01067039     0.003279520       0.007390871
+30      0.12979120       0.13727762     0.017717764       0.119559856
+   mean_pairwise_cor covariance_share
+1          0.7074770        0.8615801
+2          0.4591236        0.7986644
+3          0.7213474        0.8638286
+4          0.4054186        0.7760693
+5          0.8470985        0.8796110
+26         0.4624003        0.8018597
+27         0.2162591        0.6623805
+28         0.4617921        0.8012910
+29         0.2215137        0.6656425
+30         0.6734386        0.8578641
+   lineage            quantity observed_panel     K1_median      K1_q95
+1     mono     C_var_programme    0.698960297  1.776817e-02 0.035217880
+2     mono     C_genewise_term    0.096750008  1.665000e-02 0.026269383
+3     mono   C_covariance_term    0.602210289  7.655051e-04 0.014061828
+4     mono  C_shared_programme    0.446686073  5.433602e-03 0.021690853
+5     mono   C_shared_genewise    0.050525375  5.864255e-03 0.012969735
+6     mono C_shared_covariance    0.396160699 -6.863738e-04 0.013169906
+7     mono C_mean_pairwise_cor    0.707476987  3.371426e-03 0.087791735
+8     mono  C_covariance_share    0.861580110  4.376622e-02 0.444318161
+9     mono     B_var_programme    0.033938447  1.765876e-02 0.036366991
+10    mono     B_genewise_term    0.006833017  1.626898e-02 0.027534992
+11    mono   B_covariance_term    0.027105430  1.531532e-03 0.013301435
+12    mono  B_shared_programme    0.030395500  5.204560e-03 0.021225202
+13    mono   B_shared_genewise    0.005903464  5.418266e-03 0.012923005
+14    mono B_shared_covariance    0.024492035 -3.154993e-04 0.011919067
+15    mono B_mean_pairwise_cor    0.459123643  6.382613e-03 0.076697975
+16    mono  B_covariance_share    0.798664406  8.573158e-02 0.422269409
+17      nk     C_var_programme    0.290197761  2.869503e-02 0.047135352
+18      nk     C_genewise_term    0.057499886  2.654217e-02 0.036510373
+19      nk   C_covariance_term    0.232697875  2.000428e-03 0.015919666
+20      nk  C_shared_programme    0.161007447  3.303089e-03 0.015574385
+21      nk   C_shared_genewise    0.019948533  2.982275e-03 0.007278390
+22      nk C_shared_covariance    0.141058914  4.345208e-04 0.011213322
+23      nk C_mean_pairwise_cor    0.462400264  5.348481e-03 0.060883971
+24      nk  C_covariance_share    0.801859651  7.062141e-02 0.352956656
+25      nk     B_var_programme    0.019852777  2.010289e-02 0.034766849
+26      nk     B_genewise_term    0.006702686  1.854169e-02 0.031737242
+27      nk   B_covariance_term    0.013150092  8.267049e-05 0.010788442
+28      nk  B_shared_programme    0.010201251  3.448473e-03 0.014708088
+29      nk   B_shared_genewise    0.003212344  3.830139e-03 0.009408941
+30      nk B_shared_covariance    0.006988906 -6.407585e-04 0.009699666
+31      nk B_mean_pairwise_cor    0.216259071  2.727874e-03 0.067754080
+32      nk  B_covariance_share    0.662380455  3.883662e-03 0.362501235
+   percentile_observed fold_over_K1_median
+1               1.0000          39.3377713
+2               1.0000           5.8108110
+3               1.0000         786.6835771
+4               1.0000          82.2080952
+5               1.0000           8.6158220
+6               1.0000        -577.1791918
+7               1.0000         209.8450067
+8               1.0000          19.6859598
+9               0.9390           1.9219046
+10              0.0000           0.4200029
+11              0.9980          17.6982399
+12              0.9870           5.8401673
+13              0.5810           1.0895486
+14              0.9975         -77.6294411
+15              1.0000          71.9334897
+16              1.0000           9.3158722
+17              1.0000          10.1131711
+18              1.0000           2.1663593
+19              1.0000         116.3240694
+20              1.0000          48.7445133
+21              1.0000           6.6890323
+22              1.0000         324.6309710
+23              1.0000          86.4545002
+24              1.0000          11.3543418
+25              0.4870           0.9875586
+26              0.0000           0.3614928
+27              0.9800         159.0663340
+28              0.8520           2.9581937
+29              0.4095           0.8387016
+30              0.8965         -10.9072393
+31              1.0000          79.2775053
+32              1.0000         170.5556209
+  lineages                                       lineage_list donors
+1        8 B_Mem;B_Naive;cM;NK;T_Tox;T4_Mem;T4_Naive;T8_Naive     39
+  median_pairwise_cor_untreated median_pairwise_cor_ifnb
+1                     0.6011527                0.4837517
+  first_eigen_share_untreated first_eigen_share_ifnb cor_cM_NK_untreated
+1                   0.6774991              0.5314019           0.5209513
+  cor_cM_NK_ifnb
+1      0.4721223
+  lineage              covariate           test   estimate          p
+1    mono      control_viability       Spearman 0.22608080 0.16637913
+2    mono                n_cells       Spearman 0.38607147 0.01520242
+3    mono           library_size       Spearman 0.40647773 0.01073763
+4    mono pool of control sample Kruskal-Wallis         NA 0.40457369
+5      nk      control_viability       Spearman 0.08615977 0.60199563
+6      nk                n_cells       Spearman 0.02168188 0.89576492
+7      nk           library_size       Spearman 0.04574899 0.78157537
+8      nk pool of control sample Kruskal-Wallis         NA 0.17563556
+        p_BH
+1 0.35127111
+2 0.06080966
+3 0.06080966
+4 0.64731790
+5 0.80266083
+6 0.89576492
+7 0.89322899
+8 0.35127111
+  lineage cond   var_pc1 var_residual_total    mean_pc1
+1    mono    B  1.886159           18.73094 38.80606197
+2      nk    B  1.879643           29.89421 29.62057564
+3    mono    C 32.287940           59.30922  0.14058196
+4      nk    C 14.962495           70.91476 -0.09256489
+5    mono    R 42.983513           48.31254 29.12595708
+6      nk    R 10.901681           47.63429 29.63179135
+Rscript analysis/stimulated-state/resting_structure.R  29.42s user 1.64s system 81% cpu 38.162 total

@@ -1,0 +1,15 @@
+"parameter","value"
+"mu_B_mono",8.23704262362817
+"mu_B_nk",8.04052981099836
+"C_mono",10.4128257664744
+"C_nk",10.1189236814534
+"sd_donor_baseline",1.54690871468957
+"sd_lineage_specific_baseline",0.1946071296238
+"sd_endpoint",0.186793126822146
+"rho_endpoint",0.764893051862613
+"sd_well_mono",0.59180043387183
+"sd_well_nk",0.484869151383441
+"rho_well",0.906414798993275
+"nb_dispersion",0.01
+"n_background_genes",2990
+"n_donors",12
