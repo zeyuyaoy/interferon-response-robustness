@@ -6,9 +6,10 @@ suppressPackageStartupMessages({
 PAL <- c(mono = "#0072B2", nk = "#D55E00", ifnb = "#009E73", ifng = "#CC79A7", r848 = "#E69F00", ifnl = "#56B4E9",
          untreated = "#999999", reference = "#B8B8B8", primary = "#222222", secondary = "#737373",
          measured = "#222222", simulated = "#737373", grid = "#EBEBEB", decrease = "#5E3C99", increase = "#E66101")
+SBS <- Sys.getenv("PALETTE") == "sbs"
+if (SBS) PAL[c("mono", "nk", "ifnb", "r848", "primary", "untreated", "reference", "secondary")] <- c("#1B75BC", "#C41230", "#181C62", "#B87F00", "#181C62", "#6E6E6E", "#A0A0A0", "#555555")
 FONT <- "Arial"
 MM <- 1 / 25.4
-WIDTH <- c(single = 89, mid = 120, double = 183)
 LINEAGE <- c(mono = "Classical monocytes", nk = "NK cells")
 STIM <- c(untreated = "Untreated", ifnb = "IFN-β", r848 = "R848", ifng = "IFN-γ")
 LINEAGE_COLOURS <- setNames(PAL[c("mono", "nk")], LINEAGE)
@@ -52,23 +53,20 @@ ref_line <- function(at = 0, axis = "x") {
   else geom_hline(yintercept = at, linewidth = 0.3, linetype = "dashed", colour = PAL[["secondary"]])
 }
 
-format_interval <- function(estimate, lo, hi, digits = 2) {
-  f <- paste0("%.", digits, "f")
-  sprintf(paste0(f, " (", f, " to ", f, ")"), estimate, lo, hi)
-}
-
 pdf_device <- if (capabilities("aqua")) {
   function(filename, width, height, bg, ...) grDevices::quartz(type = "pdf", file = filename, width = width, height = height, bg = bg, ...)
 } else grDevices::cairo_pdf
 
-save_publication_figure <- function(plot, path, width_mm, height_mm, dpi = 600) {
+save_publication_figure <- function(plot, path, width_mm, height_mm, dpi = 600, export_path = path) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   w <- width_mm * MM
   h <- height_mm * MM
   ggsave(paste0(path, ".svg"), plot, width = w, height = h, device = svglite::svglite, bg = "white")
-  ggsave(paste0(path, ".pdf"), plot, width = w, height = h, device = pdf_device, bg = "white")
-  ggsave(paste0(path, ".png"), plot, width = w, height = h, dpi = dpi, device = ragg::agg_png, bg = "white")
-  invisible(paste0(path, c(".svg", ".pdf", ".png")))
+  if (!is.null(export_path)) {
+    dir.create(dirname(export_path), recursive = TRUE, showWarnings = FALSE)
+    ggsave(paste0(export_path, ".pdf"), plot, width = w, height = h, device = pdf_device, bg = "white")
+    ggsave(paste0(export_path, ".png"), plot, width = w, height = h, dpi = dpi, device = ragg::agg_png, bg = "white")
+  }
 }
 
 assemble_collection <- function(panels, ...) {

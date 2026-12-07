@@ -62,7 +62,7 @@
 <text x='203.07' y='99.77' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>2</text>
 <text x='237.10' y='99.77' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>3</text>
 <text x='271.12' y='99.77' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='203.81' y='108.71' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='117.47px' lengthAdjust='spacingAndGlyphs'>Variance ratio (log₂ R848 / IFN-β)</text>
+<text x='203.81' y='108.71' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='130.06px' lengthAdjust='spacingAndGlyphs'>NK variance ratio (log₂ R848 / IFN-β)</text>
 </g>
 </g>
 </svg>

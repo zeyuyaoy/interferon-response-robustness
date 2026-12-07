@@ -1,6 +1,7 @@
 source("analysis/presentation/utils_publication.R")
 
 OUT <- "results/presentation"
+individual_exports <- "--individual-exports" %in% commandArgs(trailingOnly = TRUE)
 rd <- function(...) utils::read.csv(file.path(...), stringsAsFactors = FALSE)
 state <- "results/stimulated-state"
 lineage_factor <- function(x) factor(LINEAGE[x], levels = unname(LINEAGE))
@@ -62,7 +63,7 @@ parts_long <- do.call(rbind, lapply(names(parts), function(q) data.frame(cohort 
 parts_long$part <- factor(parts_long$part, parts)
 parts_summary <- summarise_t(parts_long, "value", c("cohort", "part"))
 figure$lineage_difference_decomposition <- donor_forest(parts_long, parts_summary, "Monocyte − NK difference (log₂ CPM)") +
-  facet_wrap(~part, nrow = 1) + theme(axis.text.y = element_blank())
+  facet_wrap(~part, nrow = 1)
 tables$lineage_difference_decomposition <- tables$monocyte_nk_contrast
 
 beta_long <- rbind(data.frame(levels_beta[, c("donor", "lineage")], arm = STIM[["untreated"]], score = levels_beta$B),
@@ -130,12 +131,13 @@ nk_ligand <- do.call(rbind, lapply(names(sets), function(p) {
 }))
 nk_ligand$arm <- factor(nk_ligand$arm, STIM[c("ifnb", "r848")])
 nk_ligand$programme <- factor(nk_ligand$programme, unname(programme_labels))
-figure$nk_ifnb_r848_scores <- paired_plot(nk_ligand, STIM_COLOURS) + facet_wrap(~programme, nrow = 1)
+figure$nk_ifnb_r848_scores <- paired_plot(nk_ligand, STIM_COLOURS) + facet_wrap(~programme, nrow = 1) +
+  labs(y = paste("NK", AXIS$score))
 ligand$label <- factor(programme_labels[ligand$programme], rev(unname(programme_labels)))
 figure$ifnb_r848_variance_ratio <- ggplot(ligand, aes(L, label)) + ref_line() +
   geom_errorbar(aes(xmin = L_lo, xmax = L_hi), orientation = "y", width = 0, linewidth = 0.4, colour = PAL[["primary"]]) +
   geom_point(shape = 23, size = 1.8, fill = PAL[["primary"]], colour = "white", stroke = 0.3) +
-  labs(x = AXIS$stimulus_ratio, y = NULL) + theme_publication()
+  labs(x = paste("NK", sub("V", "v", AXIS$stimulus_ratio)), y = NULL) + theme_publication()
 uses("nk_ifnb_r848_scores", "stimulated-state/measurement/phase5_r848_vs_ifnb.csv", "cache: GSE181897 pseudobulk via utils_gse181897.R")
 uses("ifnb_r848_variance_ratio", "stimulated-state/measurement/phase5_r848_vs_ifnb.csv")
 
@@ -735,7 +737,7 @@ composition_dirichlet,measurement,100,55,simulated (exploratory),Synthetic bulk 
 
 collections <- list(
   list(name = "context_dependence", tier = "main", panels = c("monocyte_nk_contrast", "lineage_difference_decomposition"), width = 183, height = 150,
-       layout = function(p) assemble_collection(p, ncol = 1, heights = c(1, 1)),
+       layout = function(p) { p[[2]] <- p[[2]] + theme(axis.text.y = element_blank()); assemble_collection(p, ncol = 1, heights = c(1, 1)) },
        purpose = "The monocyte-NK contrast varies across cohorts and the variation sits mainly in the untreated difference"),
   list(name = "stimulated_state_convergence", tier = "main", panels = c("donor_scores_untreated_ifnb", "variance_reduction_estimators"), width = 183, height = 80,
        layout = function(p) assemble_collection(p, widths = c(1, 1.5)),
@@ -763,12 +765,41 @@ collections <- list(
 stopifnot(setequal(names(figure), individual$name), all(unlist(lapply(collections, `[[`, "panels")) %in% individual$name),
           all(vapply(figure, function(g) all(vapply(c("title", "subtitle", "caption"), function(k) is.null(g$labels[[k]]), TRUE)), TRUE)))
 
+if (SBS) {
+  zoom <- c(donor_scores_untreated_ifnb = 0.85, whole_blood_scores = 0.85, resting_coordination = 0.85, variance_reduction_components = 0.85,
+            ifn_route_schematic = 0.85, variance_reduction_estimators = 0.97, ifnb_r848_variance_ratio = 0.9, monocyte_nk_contrast = 0.8)
+  save_sbs <- function(plot, name, width, height) {
+    z <- if (name %in% names(zoom)) zoom[[name]] else 0.7
+    save_publication_figure(plot, file.path(OUT, "sbs", name), width * z, height * 0.9, dpi = 600 / z)
+  }
+  figure <- lapply(figure, function(g) {
+    if (!is.null(g$labels$x)) g$labels$x <- sub(" \\(", "\n(", g$labels$x)
+    if (inherits(g$facet, "FacetWrap")) g$facet$params$labeller <- label_wrap_gen(22)
+    g
+  })
+  collections <- Filter(function(k) k$name %in% c("context_dependence", "stimulated_state_convergence", "ifnb_r848_comparison", "resting_covariance"), collections)
+  for (n in c(unlist(lapply(collections, `[[`, "panels")), "whole_blood_scores", "ifn_route_schematic")) {
+    f <- individual[individual$name == n, ]
+    save_sbs(figure[[n]], n, f$width, f$height)
+  }
+  for (k in collections) {
+    if (k$name == "stimulated_state_convergence") {
+      k$layout <- function(p) assemble_collection(p, ncol = 1, heights = c(1, 1.5))
+      k$height <- 185
+    }
+    save_sbs(k$layout(figure[k$panels]), k$name, k$width, k$height)
+  }
+  source("analysis/presentation/poster_sbs.R")
+  quit(save = "no")
+}
+
 manifest <- list()
 for (i in seq_len(nrow(individual))) {
   f <- individual[i, ]
   path <- file.path(OUT, "individual", f$theme, f$name)
-  save_publication_figure(figure[[f$name]], path, f$width, f$height)
-  manifest[[length(manifest) + 1]] <- data.frame(name = f$name, tier = "individual", path = paste0(path, ".{svg,pdf,png}"), purpose = f$purpose,
+  export_path <- if (individual_exports) file.path("cache/presentation/individual", f$theme, f$name)
+  save_publication_figure(figure[[f$name]], path, f$width, f$height, export_path = export_path)
+  manifest[[length(manifest) + 1]] <- data.frame(name = f$name, tier = "individual", path = paste0(path, ".svg"), purpose = f$purpose,
                                                  panels = "", source_tables = paste(tables[[f$name]], collapse = "; "), width_mm = f$width, height_mm = f$height, status = f$status)
 }
 for (k in collections) {

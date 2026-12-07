@@ -341,7 +341,7 @@
 <polyline points='146.79,151.83 148.28,151.83 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
 <polyline points='146.79,99.27 148.28,99.27 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
 <polyline points='146.79,46.71 148.28,46.71 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
-<text transform='translate(19.70,110.93) rotate(-90)' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='119.23px' lengthAdjust='spacingAndGlyphs'>ISG programme score (log₂ CPM)</text>
+<text transform='translate(19.70,110.93) rotate(-90)' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='132.58px' lengthAdjust='spacingAndGlyphs'>NK ISG programme score (log₂ CPM)</text>
 <text x='11.22' y='15.86' text-anchor='middle' style='font-size: 9.00px; font-weight: bold;fill: #222222; font-family: "Arial";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>a</text>
 </g>
 <defs>
@@ -378,7 +378,7 @@
 <text x='327.02' y='335.23' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>2</text>
 <text x='408.18' y='335.23' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>3</text>
 <text x='489.34' y='335.23' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='328.78' y='344.18' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='117.47px' lengthAdjust='spacingAndGlyphs'>Variance ratio (log₂ R848 / IFN-β)</text>
+<text x='328.78' y='344.18' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='130.06px' lengthAdjust='spacingAndGlyphs'>NK variance ratio (log₂ R848 / IFN-β)</text>
 <text x='11.22' y='219.32' text-anchor='middle' style='font-size: 9.00px; font-weight: bold;fill: #222222; font-family: "Arial";' textLength='5.50px' lengthAdjust='spacingAndGlyphs'>b</text>
 </g>
 </g>
