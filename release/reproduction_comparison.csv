@@ -1,12 +1,12 @@
 "record","folder","file","rows","cols","max_rel_diff","max_abs_diff","identical","match","note"
 "cohort clean-checkout reproduction","synthesis","baseline_harmonization_checks.csv",3,3,0,NA,TRUE,TRUE,NA
 "cohort clean-checkout reproduction","synthesis","baseline_harmonization.csv",32,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","hallmark","checks.csv",11,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","hallmark","direction.csv",6,8,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","hallmark","donor_values.csv",96,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","hallmark","estimates.csv",30,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","hallmark","outcome.csv",1,1,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","hallmark","profiles.csv",3,2,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","synthesis/hallmark","checks.csv",11,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","synthesis/hallmark","direction.csv",6,8,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","synthesis/hallmark","donor_values.csv",96,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","synthesis/hallmark","estimates.csv",30,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","synthesis/hallmark","outcome.csv",1,1,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","synthesis/hallmark","profiles.csv",3,2,0,NA,TRUE,TRUE,NA
 "cohort clean-checkout reproduction","hirisa","h2_baseline.csv",200,7,0,NA,TRUE,TRUE,NA
 "cohort clean-checkout reproduction","hirisa","h2_checks.csv",17,3,0,NA,FALSE,FALSE,NA
 "cohort clean-checkout reproduction","hirisa","h2_control_rule.csv",10,5,0,NA,TRUE,TRUE,NA
@@ -30,180 +30,229 @@
 "cohort clean-checkout reproduction","hirisa","triangulation/core_gene_comparison.csv",10,30,0,NA,TRUE,TRUE,NA
 "cohort clean-checkout reproduction","hirisa","triangulation/summary_metrics.csv",24,2,0,NA,TRUE,TRUE,NA
 "cohort clean-checkout reproduction","hirisa","triangulation/table_completeness.csv",68,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/audit_donor_condition.csv",16,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/audit.csv",17,2,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/exclusions.csv",5,2,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/gene_mapping.csv",10,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/input_checksums.csv",1,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/mt_counts.csv",13,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","quality-control/qc_table.csv",32,8,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","primary-estimate/analysis_set.csv",1,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","primary-estimate/donor_contrasts.csv",8,12,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","primary-estimate/donor_lineage_induction.csv",16,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","primary-estimate/normalization.csv",32,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","primary-estimate/primary.csv",1,13,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","donor-influence/lodo_pipeline.csv",8,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","donor-influence/lodo_primary.csv",8,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","cell-subsampling/subsample_cells.csv.gz",57600,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","cell-subsampling/subsampling.csv",200,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","sensitivity-analyses/hallmark_mapping.csv",97,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","sensitivity-analyses/sensitivity.csv",3,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","reference-panels/control_matching.csv",10,12,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","reference-panels/control_panels.csv",10000,8,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","reference-panels/ref_exclusion_added_rows.csv",5,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","reference-panels/reference_summary.csv",1,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","robustness-criteria/robustness_summary.csv",5,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/core_baseline_abundance.csv",40,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/pc_donor_contrasts_by_fit.csv",1616,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/pc_donor_contrasts.csv",16,13,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/pc_gene_decomposition.csv",20,11,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/pc_library_sizes.csv",8,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/pc_lineage_induction.csv",64,8,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/pc_lineage_summary.csv",12,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","pseudocount-sensitivity/subsample_donor_summary.csv",16,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","expression-levels/core_baseline_stim_induction_gene_means.csv",40,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","expression-levels/core_baseline_stim_induction.csv",320,15,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","expression-levels/core_level_decomposition_by_donor.csv",16,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/alt_norm_donor_contrasts.csv",32,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/alt_norm_factors.csv",32,11,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/alt_norm_summary.csv",4,15,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/tmm_factor_offset_by_donor.csv",8,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/tmm_logfc_distribution.csv",64,12,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/tmm_logfc_values.csv.gz",40800,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","normalisation-diagnostics/tmm_profiles.csv",32,11,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_minus_core_donor_contrasts.csv",8,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_minus_core_summary.csv",1,12,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_repaired_donor_contrasts.csv",16,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_repaired_lodo.csv",16,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_repaired_primary.csv",2,18,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_resolution_rows.csv",270,13,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","hallmark-gene-sets/hallmark_resolution_symbols.csv",194,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","verification/checks.csv",52,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","summary-figures/theta_specifications.csv",9,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","fixed-offset-measurement/fixed_offset_checks.csv",9,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","fixed-offset-measurement/fixed_offset_comparison.csv",1,21,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","fixed-offset-measurement/fixed_offset_donor_contrasts.csv",8,14,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","fixed-offset-measurement/fixed_offset_gene_decomposition.csv",10,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","fixed-offset-measurement/fixed_offset_summary.csv",3,11,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","primary-contrast","status.csv",31,3,0,NA,FALSE,FALSE,NA
-"cohort clean-checkout reproduction","time-course","annotation_label_fractions.csv",216,9,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation_margins.csv",72,8,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/author_metadata_columns.csv",86,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/author_metadata_values.csv",459,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/called_cells_not_in_author_object.csv",72,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/cell_counts_by_annotation.csv",72,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/checks.csv",16,3,0,NA,FALSE,FALSE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/confusion.csv",949,5,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/gamma_by_annotation.csv",12,18,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/gamma_by_donor_annotation.csv",36,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/mapping_by_sample.csv",24,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","annotation-validation/mapping_checks.csv",5,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","cell_counts_0h_by_library.csv",12,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","cell_counts.csv",42,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","design_check.csv",3,11,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","feasibility_checks.csv",22,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","files.csv",24,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_baseline_summary.csv",6,4,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_baseline.csv",180,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_checks.csv",34,3,0,NA,FALSE,FALSE,NA
-"cohort clean-checkout reproduction","time-course","g3_delta_by_time.csv",36,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_fit_sizes.csv",1,2,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_gamma_by_donor.csv",18,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_gene_by_donor.csv",30,9,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_gene_contributions.csv",10,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_groups.csv",18,9,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_leave_one_gene_out.csv",10,3,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_library.csv",2,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_sensitivity.csv",6,9,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_subsamples.csv",100,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_summary.csv",22,2,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_trajectory_mean.csv",7,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","g3_trajectory.csv",18,6,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","h5_attributes.csv",24,7,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","lineage_fraction_stability.csv",48,10,0,NA,TRUE,TRUE,NA
-"cohort clean-checkout reproduction","time-course","marker_expression_by_lineage.csv",1200,9,0,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e1_by_seed.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e1_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e1_targets.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e2_information.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e2_retention.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e2_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e3_fits.rds",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e3_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e3_posterior_predictive_halfdiff.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e3_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e4_gates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e4_simulation_replicates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","e4_simulation_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase0_L_identity.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase12_power.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase5_count_model_L.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase5_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase5_r848_vs_ifnb.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase9_induction_screen.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-27","stimulated-state/measurement","phase9_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e1_by_seed.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e1_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e1_targets.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e2_information.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e2_retention.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e2_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e3_fits.rds",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e3_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e3_posterior_predictive_halfdiff.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e3_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e4_gates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e4_simulation_replicates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","e4_simulation_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase0_L_identity.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase12_power.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase4_partitions_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase4_partitions.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase4_pool_cluster_bootstrap.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase5_count_model_L.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase5_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase5_r848_vs_ifnb.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_covariates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_cross_lineage_convergence.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_cross_lineage_pairs.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_cross_lineage_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_decomposition_vs_K1.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_influence_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase6_influence.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase7_axis_by_fold.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase7_axis_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase9_induction_screen.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/measurement","phase9_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase1_ppc_adequacy.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase1_ppc_by_case.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase1_residuals.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase13_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase14_power_check.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase14_power_extended.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase2_moment_estimator.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase2_moment_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase3_moment_simulation.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase4_information_audit.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase4_required_information.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase6_attenuation.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase6_composition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase6_linear_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase6_synthetic_bulk.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase8_absolute_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase8_cross_cohort.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase8_rescaling.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase9_cross_lineage_by_condition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase9_cross_lineage_by_programme.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase9_donor_factor_covariates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/context","phase9_donor_factor.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws1_coherent_programmes.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws1_cross_cohort.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws1_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws1_panel_vs_coherent.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws2_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws2_identifiability.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws2_inputs.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws3_attenuation.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws3_composition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
-"stimulated-state overlay 2026-11-28","stimulated-state/extensions","ws3_dirichlet.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","audit_donor_condition.csv",16,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","audit.csv",17,2,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","exclusions.csv",5,2,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","gene_mapping.csv",10,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","input_checksums.csv",1,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","mt_counts.csv",13,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","qc_table.csv",32,8,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","analysis_set.csv",1,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","donor_contrasts.csv",8,12,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","donor_lineage_induction.csv",16,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","normalization.csv",32,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","primary.csv",1,13,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","lodo_pipeline.csv",8,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","lodo_primary.csv",8,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","subsample_cells.csv.gz",57600,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","subsampling.csv",200,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_mapping.csv",97,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","sensitivity.csv",3,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","control_matching.csv",10,12,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","control_panels.csv",10000,8,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","ref_exclusion_added_rows.csv",5,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","reference_summary.csv",1,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","robustness_summary.csv",5,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","core_baseline_abundance.csv",40,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","pc_donor_contrasts_by_fit.csv",1616,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","pc_donor_contrasts.csv",16,13,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","pc_gene_decomposition.csv",20,11,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","pc_library_sizes.csv",8,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","pc_lineage_induction.csv",64,8,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","pc_lineage_summary.csv",12,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","subsample_donor_summary.csv",16,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","core_baseline_stim_induction_gene_means.csv",40,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","core_baseline_stim_induction.csv",320,15,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","core_level_decomposition_by_donor.csv",16,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","alt_norm_donor_contrasts.csv",32,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","alt_norm_factors.csv",32,11,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","alt_norm_summary.csv",4,15,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","tmm_factor_offset_by_donor.csv",8,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","tmm_logfc_distribution.csv",64,12,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","tmm_logfc_values.csv.gz",40800,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","tmm_profiles.csv",32,11,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_minus_core_donor_contrasts.csv",8,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_minus_core_summary.csv",1,12,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_repaired_donor_contrasts.csv",16,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_repaired_lodo.csv",16,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_repaired_primary.csv",2,18,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_resolution_rows.csv",270,13,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","hallmark_resolution_symbols.csv",194,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","checks.csv",52,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","theta_specifications.csv",9,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","fixed_offset_checks.csv",9,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","fixed_offset_comparison.csv",1,21,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","fixed_offset_donor_contrasts.csv",8,14,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","fixed_offset_gene_decomposition.csv",10,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","fixed_offset_summary.csv",3,11,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","primary","status.csv",31,3,0,NA,FALSE,FALSE,NA
+"cohort clean-checkout reproduction","timecourse","annotation_label_fractions.csv",216,9,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","annotation_margins.csv",72,8,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/author_metadata_columns.csv",86,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/author_metadata_values.csv",459,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/called_cells_not_in_author_object.csv",72,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/cell_counts_by_annotation.csv",72,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/checks.csv",16,3,0,NA,FALSE,FALSE,NA
+"cohort clean-checkout reproduction","timecourse","validation/confusion.csv",949,5,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/gamma_by_annotation.csv",12,18,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/gamma_by_donor_annotation.csv",36,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/mapping_by_sample.csv",24,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","validation/mapping_checks.csv",5,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","cell_counts_0h_by_library.csv",12,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","cell_counts.csv",42,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","design_check.csv",3,11,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","feasibility_checks.csv",22,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","files.csv",24,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_baseline_summary.csv",6,4,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_baseline.csv",180,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_checks.csv",34,3,0,NA,FALSE,FALSE,NA
+"cohort clean-checkout reproduction","timecourse","g3_delta_by_time.csv",36,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_fit_sizes.csv",1,2,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_gamma_by_donor.csv",18,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_gene_by_donor.csv",30,9,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_gene_contributions.csv",10,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_groups.csv",18,9,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_leave_one_gene_out.csv",10,3,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_library.csv",2,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_sensitivity.csv",6,9,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_subsamples.csv",100,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_summary.csv",22,2,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_trajectory_mean.csv",7,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","g3_trajectory.csv",18,6,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","h5_attributes.csv",24,7,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","lineage_fraction_stability.csv",48,10,0,NA,TRUE,TRUE,NA
+"cohort clean-checkout reproduction","timecourse","marker_expression_by_lineage.csv",1200,9,0,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e1_by_seed.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e1_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e1_targets.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e2_information.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e2_retention.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e2_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e3_fits.rds",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e3_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e3_posterior_predictive_halfdiff.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e3_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e4_gates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e4_simulation_replicates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","e4_simulation_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase0_L_identity.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase12_power.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase5_count_model_L.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase5_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase5_r848_vs_ifnb.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase9_induction_screen.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-27","stimulated/measurement","phase9_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e1_by_seed.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e1_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e1_targets.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e2_information.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e2_retention.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e2_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e3_fits.rds",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e3_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e3_posterior_predictive_halfdiff.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e3_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e4_gates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e4_simulation_replicates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","e4_simulation_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase0_L_identity.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase12_power.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase4_partitions_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase4_partitions.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase4_pool_cluster_bootstrap.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase5_count_model_L.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase5_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase5_r848_vs_ifnb.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_covariates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_cross_lineage_convergence.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_cross_lineage_pairs.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_cross_lineage_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_decomposition_vs_K1.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_influence_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase6_influence.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase7_axis_by_fold.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase7_axis_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase9_induction_screen.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/measurement","phase9_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase1_ppc_adequacy.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase1_ppc_by_case.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase1_residuals.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase13_summary.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase14_power_check.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase14_power_extended.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase2_moment_estimator.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase2_moment_gene_level.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase3_moment_simulation.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase4_information_audit.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase4_required_information.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase6_attenuation.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase6_composition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase6_linear_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase6_synthetic_bulk.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase8_absolute_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase8_cross_cohort.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase8_rescaling.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase9_cross_lineage_by_condition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase9_cross_lineage_by_programme.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase9_donor_factor_covariates.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/context","phase9_donor_factor.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws1_coherent_programmes.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws1_cross_cohort.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws1_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws1_panel_vs_coherent.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws2_decomposition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws2_identifiability.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws2_inputs.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws3_attenuation.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws3_composition.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"stimulated-state overlay 2026-11-28","stimulated/extensions","ws3_dirichlet.csv",NA,NA,NA,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","baseline_decomposition.csv",12,10,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","baseline_stimulated_levels.csv",24,5,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","checks.csv",21,3,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","donor_contrasts.csv",288,7,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","estimates.csv",30,14,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","gene_baseline_abundance.csv",20,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","gene_contributions.csv",20,7,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","gene_mapping.csv",103,5,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","groups.csv",48,5,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","leave_one_donor_out.csv",12,3,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","library_sizes.csv",48,2,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","ligand_donor_contrasts.csv",264,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","ligand_gene_lfc.csv",5280,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","ligand_summary.csv",22,21,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","normalization.csv",48,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","offsets.csv",2,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","reference_panel_draws.csv",1000,2,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","hcd","reference_panels.csv",5,4,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ligands","convergence_matrix.csv",84,14,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ligands","levels.csv",1008,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","checks.csv",7,2,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","convergence.csv",20,17,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","gene_sets.csv",5,3,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","levels_by_donor.csv",380,12,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","negative_control_unchanged_genes.csv",1,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","paired_gamma_vs_beta.csv",5,15,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","sensitivity_convergence.csv",32,15,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","sensitivity_theta.csv",16,13,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/gse181897","theta.csv",10,15,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","ceiling_tests.csv",6,24,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","decision.csv",1,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","plateau_agreement.csv",2,10,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","condition_scores.csv",288,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","ligand_wells.csv",33,5,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","omega_beta_genes.csv",20,3,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","pbs_well_offsets.csv",12,5,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","pbs_well_summary.csv",2,7,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","gse191317_decision.csv",1,4,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","gse191317_donor_scores.csv",56,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","stimulated/ceiling","gse191317_tests.csv",14,20,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","bootstrap.csv",3,6,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","comparison_by_gene.csv",50,7,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","diagnostics.csv",15,11,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","gene_interactions.csv",150,14,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","leave_one_donor_out.csv",31,3,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","panel_interactions.csv",15,3,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","summary.csv",5,12,0,NA,TRUE,TRUE,NA
+"methods-note independent re-execution 2026-12-07","synthesis/counts","synthetic_tests.csv",NA,NA,NA,NA,NA,FALSE,"written by tests/test_synthetic.R, not re-executed here"
+"methods-note independent re-execution 2026-12-07","synthesis/counts","theta_g.csv",100,4,0,NA,TRUE,TRUE,NA
