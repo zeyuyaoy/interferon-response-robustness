@@ -82,30 +82,30 @@ run_component("verification", function() {
       r <- ST$hm_rows[ST$hm_rows$build == b,]; s <- ST$hm_symbols[ST$hm_symbols$build == b,]; prim <- ann$primary[[b]]
       res_rows <- s$row[s$status == "resolved"]
       sr <- r[r$used_for_scoring & r$class == "selected",]
-      add("synthesis/hallmark", sprintf("%s: scored rows = rows of resolved symbols, one per symbol", b),
+      add("hallmark", sprintf("%s: scored rows = rows of resolved symbols, one per symbol", b),
           setequal(unique(r$row[r$used_for_scoring]), res_rows) && !anyDuplicated(res_rows), length(res_rows))
-      add("synthesis/hallmark", sprintf("%s: every scored row is 'selected' (HGNC Ensembl ID, same HGNC ID, primary chromosome)", b),
+      add("hallmark", sprintf("%s: every scored row is 'selected' (HGNC Ensembl ID, same HGNC ID, primary chromosome)", b),
           all(r$class[r$used_for_scoring] == "selected") &&
             all(sr$ENSEMBL == sr$hgnc_ensembl) &&
             all(sr$seq_region %in% prim) &&
             all(sr$ens_hgnc_id == sr$hgnc_id))
       unres <- s$symbol[s$status != "resolved"]
-      add("synthesis/hallmark", sprintf("%s: no row of an unresolved symbol is scored", b),
+      add("hallmark", sprintf("%s: no row of an unresolved symbol is scored", b),
           !any(r$used_for_scoring & r$symbol %in% unres), length(unres), paste(unres, collapse = ";"))
       alt <- r[r$class == "alt_annotation",]
-      add("synthesis/hallmark", sprintf("%s: alt_annotation rows share HGNC ID and lie off the primary assembly", b),
+      add("hallmark", sprintf("%s: alt_annotation rows share HGNC ID and lie off the primary assembly", b),
           all(alt$ens_hgnc_id == alt$hgnc_id) && !any(alt$seq_region %in% prim), nrow(alt))
-      add("synthesis/hallmark", sprintf("%s: same-symbol peers of each scored row are alt annotations or distinct genes", b),
+      add("hallmark", sprintf("%s: same-symbol peers of each scored row are alt annotations or distinct genes", b),
           all(sapply(s$symbol[s$status == "resolved"], function(sym) {
             y <- r[r$symbol == sym,]; sel <- y[y$class == "selected",]
             all(y$class[y$SYMBOL == sel$SYMBOL[1] & y$row != sel$row[1]] %in% c("alt_annotation", "distinct_gene"))
           })))
       h <- ST$hm_summary[ST$hm_summary$build == b,]
-      add("synthesis/hallmark", sprintf("%s: coverage >= %.2f applied", b, CFG$hallmark_min_coverage),
+      add("hallmark", sprintf("%s: coverage >= %.2f applied", b, CFG$hallmark_min_coverage),
           (h$coverage >= CFG$hallmark_min_coverage) == (h$status == "estimated"), h$coverage)
       if (h$status == "estimated") {
         th <- theta_pipeline(x$counts, x$meta, res_rows, CFG$prior_count, MONO, NK, CFG$norm_method)$theta
-        add("synthesis/hallmark", sprintf("%s: theta recomputed from scored rows = saved", b), reldiff(th, h$theta) < TOL, reldiff(th, h$theta))
+        add("hallmark", sprintf("%s: theta recomputed from scored rows = saved", b), reldiff(th, h$theta) < TOL, reldiff(th, h$theta))
       }
     }
 

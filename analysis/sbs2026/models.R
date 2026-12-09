@@ -24,7 +24,7 @@ rows <- do.call(rbind, lapply(names(z$pb), function(nm) {
   }))
 }))
 rows <- rows[order(rows$cohort, rows$donor, rows$lineage), ]
-SC <- c("B", "receptor", "synthesis/signalling", "feedback", "ifna_rest", "ifng", "identity")
+SC <- c("B", "receptor", "signalling", "feedback", "ifna_rest", "ifng", "identity")
 GC <- make.names(FG)
 stopifnot(nrow(rows) == 56, all(table(rows$donor) == 2))
 
