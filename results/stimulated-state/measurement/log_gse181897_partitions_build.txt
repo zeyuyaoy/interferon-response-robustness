@@ -1,2 +1,0 @@
-layouts 6 profiles per layout 725 725 725 725 725 725 1905 
-Rscript analysis/stimulated-state/gse181897_partitions_build.R  355.47s user 16.09s system 88% cpu 7:01.66 total

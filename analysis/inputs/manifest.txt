@@ -10,18 +10,18 @@ Core signature
 Primary dataset
   Kang et al. (2018) Nat Biotechnol; GEO GSE96583
   Loaded via muscData::Kang18_8vs8() from ExperimentHub (record EH2259), Bioconductor 3.23.
-  md5 of the cached file is recorded at run time in results/primary-contrast/quality-control/input_checksums.csv.
+  md5 of the cached file is recorded at run time in results/primary/input_checksums.csv.
 
 Hallmark gene sets (alternative signature / control-gene exclusion)
   msigdbr 26.1.1, MSigDB db_version 2026.1.Hs, collection H, human
   HALLMARK_INTERFERON_ALPHA_RESPONSE  97 genes  (analysis/inputs/hallmark_ifna.tsv)
   HALLMARK_INTERFERON_GAMMA_RESPONSE 200 genes  (analysis/inputs/hallmark_ifng.tsv; exclusion only)
 
-Software: R 4.6.2; edgeR 4.10.7; see results/primary-contrast/sessionInfo.txt.
+Software: R 4.6.2; edgeR 4.10.7; see results/primary/sessionInfo.txt.
 
 Annotation snapshot
   analysis/inputs/annotation/  HGNC REST + Ensembl REST (GRCh38 release 116; GRCh37.p13 via
-  grch37.rest.ensembl.org) snapshot written by analysis/primary-contrast/fetch_annotation.R; retrieval time in
+  grch37.rest.ensembl.org) snapshot written by analysis/primary/fetch_annotation.R; retrieval time in
   analysis/inputs/annotation/retrieval.tsv. Used for reference-panel exclusion of renamed /
   alternative-annotation Hallmark rows and for the revised Hallmark analysis.
 
@@ -35,11 +35,11 @@ Fixed-offset expression measurement
 Hallmark collection (all 50 sets, added 2026-11-28)
   Source: msigdbr 26.1.1, msigdbr(species = "Homo sapiens", collection = "H"), columns gs_name and gene_symbol.
   File:   analysis/inputs/hallmark_all.tsv (7,322 rows), sha256 77b23637914b3ef7f6c5a683b96fd7615006c7478c889f0235aca75b21340b7f
-  Used by analysis/stimulated-state/context_dependence.R as the comparator pool of coherent non-IFN programmes (spec v5 Phases 8 and 9).
+  Used by analysis/stimulated/context_dependence.R as the comparator pool of coherent non-IFN programmes (spec v5 Phases 8 and 9).
 
 GSE181897 pooling matrix digitised from the authors' dissertation (added 2026-11-28)
   Source: Hartoularos GC (2023) Increasing the Throughput of Single-cell Technologies, UCSF dissertation, Fig. 3.3B,
           https://escholarship.org/content/qt4vk9x02j/qt4vk9x02j.pdf (PDF sha256 21cf7be319ffa443fdd46607698789e6ef10a8ced7975fd4ff646be005032816).
   File:   analysis/inputs/gse181897_dissertation_fig3_3b.csv (384 rows: pool row, sample column, treatment), digitised by
           median pixel colour per cell and k-means into the six legend colours; no expression or design data were used.
-  Used by analysis/stimulated-state/treatment_code_design_match.R to test every code-to-treatment mapping against the deposited design.
+  Used by analysis/stimulated/treatment_code_design_match.R to test every code-to-treatment mapping against the deposited design.

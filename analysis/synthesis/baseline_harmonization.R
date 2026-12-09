@@ -8,14 +8,14 @@ dir.create("results/synthesis", recursive = TRUE, showWarnings = FALSE)
 chk <- list()
 add <- function(check, pass, value) chk[[length(chk) + 1]] <<- data.frame(check = check, pass = isTRUE(pass), value = value)
 
-k <- rd("results/primary-contrast/expression-levels/core_baseline_stim_induction.csv")
+k <- rd("results/primary/core_baseline_stim_induction.csv")
 k <- k[k$prior_count == PRIOR,]
-kn <- rd("results/primary-contrast/primary-estimate/normalization.csv")
+kn <- rd("results/primary/normalization.csv")
 me_k <- tapply(kn$eff_lib_size, kn$lineage, mean)
 k$level_p2 <- level_p2(k$cpm_ctrl, me_k[k$lineage])
 add("GSE96583: prior-2 level formula reproduces edgeR logcpm_ctrl", max(abs(k$level_p2 - k$logcpm_ctrl)) < TOL, max(abs(k$level_p2 - k$logcpm_ctrl)))
 kang <- aggregate(list(mean_logcpm_p2 = k$logcpm_ctrl, mean_log2_cpm_plus_1 = log2(k$cpm_ctrl + 1)), k[, c("donor", "lineage")], mean)
-dec <- rd("results/primary-contrast/expression-levels/core_level_decomposition_by_donor.csv")
+dec <- rd("results/primary/core_level_decomposition_by_donor.csv")
 dec <- dec[dec$prior_count == PRIOR,]
 km <- kang[kang$lineage == "mono",]
 add("GSE96583: mono prior-2 means equal ctrl_mono of the frozen decomposition",
@@ -28,7 +28,7 @@ h$level_p2 <- level_p2(h$cpm, hl$mean_eff_lib[match(h$lineage, hl$lineage)])
 hir <- aggregate(list(mean_logcpm_p2 = h$level_p2, mean_log2_cpm_plus_1 = log2(h$cpm + 1)), h[, c("donor", "lineage")], mean)
 add("HIRISA: 10 panel genes per donor x lineage", all(table(h$donor, h$lineage) == 10), 10)
 
-g <- rd("results/time-course/g3_baseline_summary.csv")
+g <- rd("results/timecourse/g3_baseline_summary.csv")
 g <- g[, c("donor", "lineage", "mean_logcpm_p2", "mean_log2_cpm_plus_1")]
 
 out <- rbind(data.frame(cohort = "GSE96583", kang), data.frame(cohort = "HIRISA GSE306664", hir), data.frame(cohort = "GSE226572 (0h)", g))

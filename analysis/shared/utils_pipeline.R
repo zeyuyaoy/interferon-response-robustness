@@ -82,3 +82,22 @@ need_fits <- function() {
 }
 
 hallmark_symbols <- function(file) unique(utils::read.delim(file)$gene_symbol)
+
+spec_gate <- function(spec, history) {
+  h <- utils::read.delim(history, header = FALSE, colClasses = "character")
+  identical(unname(tools::md5sum(spec)), h[nrow(h), 2])
+}
+
+pin_table <- function(df, path, keys) {
+  if (!file.exists(path)) {
+    utils::write.table(df, path, sep = "\t", quote = FALSE, row.names = FALSE)
+    return(invisible(df))
+  }
+  old <- utils::read.delim(path, colClasses = "character")
+  new <- as.data.frame(lapply(df, as.character), stringsAsFactors = FALSE)
+  if (!identical(names(old), names(new)) || nrow(old) != nrow(new)) stop(path, ": retrieved table has a different shape from the tracked copy", call. = FALSE)
+  bad <- names(new)[!mapply(identical, old, new)]
+  if (any(bad %in% keys)) stop(path, ": retrieved values differ from the tracked copy in ", paste(intersect(bad, keys), collapse = ", "), call. = FALSE)
+  if (length(bad)) warning(path, ": tracked copy kept; live metadata now differs in ", paste(bad, collapse = ", "), call. = FALSE)
+  invisible(df)
+}

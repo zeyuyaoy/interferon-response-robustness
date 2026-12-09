@@ -5,7 +5,7 @@ sha <- tryCatch(system2("git", c("rev-parse", "--short", "HEAD"), stdout = TRUE)
 dirty <- length(system2("git", c("status", "--porcelain", "--", "analysis/hirisa", "analysis/shared", "analysis/inputs"), stdout = TRUE)) > 0
 RUN_ID <- paste0(format(Sys.time(), "%Y%m%dT%H%M%SZ", tz = "UTC"), "-", sha[1], if (dirty) "-dirty" else "")
 OUT <- "results/hirisa"
-CFG <- list(step = "h2", figures_dir = "results/hirisa/figures")
+CFG <- list(step = "h2", figures_dir = "results/hirisa")
 ST <- new.env(); ST$figs <- list(); ST$dims <- list()
 dir.create(CFG$figures_dir, recursive = TRUE, showWarnings = FALSE)
 unlink(Sys.glob(file.path(OUT, "h2_*"))); unlink(Sys.glob(file.path(CFG$figures_dir, "*.png")))
@@ -161,7 +161,7 @@ for (k in c("p2", "p05")) for (L in c(MONO, NK)) {
   }
 }
 
-ref_norm <- utils::read.csv("results/primary-contrast/primary-estimate/normalization.csv")
+ref_norm <- utils::read.csv("results/primary/normalization.csv")
 me <- tapply(nn$eff_lib_size, nn$lineage, mean)[c(MONO, NK)]
 rme <- tapply(ref_norm$eff_lib_size, ref_norm$lineage, mean)[c(MONO, NK)]
 lib <- data.frame(cohort = rep(c("HIRISA GSE306664", "GSE96583 (reference)"), each = 2), lineage = c(MONO, NK, MONO, NK),
@@ -221,8 +221,8 @@ donor_tab <- do.call(rbind, lapply(names(res), function(nm_set) do.call(rbind, l
   data.frame(donor_set = nm_set, transformation = TR[[k]], res[[nm_set]][[k]]$delta)))))
 out(donor_tab, "donor_contrasts")
 
-ref_sum <- utils::read.csv("results/primary-contrast/fixed-offset-measurement/fixed_offset_summary.csv")
-ref_cmp <- utils::read.csv("results/primary-contrast/fixed-offset-measurement/fixed_offset_comparison.csv")
+ref_sum <- utils::read.csv("results/primary/fixed_offset_summary.csv")
+ref_cmp <- utils::read.csv("results/primary/fixed_offset_comparison.csv")
 sens <- do.call(rbind, lapply(names(res), function(nm_set) {
   F <- res[[nm_set]]
   a <- F$p2$delta; b <- F$fixed$delta[match(a$donor, F$fixed$delta$donor),]; c5 <- F$p05$delta[match(a$donor, F$p05$delta$donor),]

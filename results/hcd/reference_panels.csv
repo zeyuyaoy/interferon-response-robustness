@@ -1,0 +1,6 @@
+"panel","theta","frac_abs_ge_panel","n_eligible","run_id"
+"panel_10",0.097389272391192,NA,12463,"20261209T022748Z-5a95a73-dirty"
+"housekeeping_10",-0.32221290726558,NA,12463,"20261209T022748Z-5a95a73-dirty"
+"matched_random_q025",-0.388632192866,0.586,12463,"20261209T022748Z-5a95a73-dirty"
+"matched_random_median",0.0262343931705121,NA,12463,"20261209T022748Z-5a95a73-dirty"
+"matched_random_q975",0.405813543151151,NA,12463,"20261209T022748Z-5a95a73-dirty"
