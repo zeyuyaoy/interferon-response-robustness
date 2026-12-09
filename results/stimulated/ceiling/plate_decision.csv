@@ -1,0 +1,3 @@
+"lineage","n_wells","n_ifn_wells","pos_sd","perm_median","p_position","decision.IFN-omega","decision.IFN-alpha1"
+"mono",93,8,0.123354524585755,0.10336176698755,0.13625,"position_sufficient","position_insufficient"
+"nk",93,8,0.137195076744395,0.108894087422604,0.101,"position_sufficient","position_sufficient"
