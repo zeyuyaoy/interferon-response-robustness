@@ -49,7 +49,7 @@ analyse <- function(A) {
 res <- lapply(SCALES, function(Y) analyse(gaps(Y)))
 
 a <- res$prior2; j <- which.max(abs(a$f$v)); sc <- -1 / a$f$v[j]
-panel <- utils::read.csv(file.path(OUT, "tests.csv")); panel <- panel[panel$scale == "score_prior2", ]
+panel <- utils::read.csv(file.path(OUT, "gse191317_tests.csv")); panel <- panel[panel$scale == "score_prior2", ]
 gap_panel <- panel$gap_to_b[match(SUB, panel$ligand)]
 wr(data.frame(subtype = SUB, s_hat = a$f$v * sc, mean_gap_R = colMeans(a$Gb), panel_gap = gap_panel), "loadings")
 wr(data.frame(gene_id = R, symbol = sym[R], logFC_beta = tt[R, "logFC"], a_hat = a$f$d * a$f$u / sc, a$Gb,
@@ -61,4 +61,4 @@ wr(tests, "tests")
 t0 <- tests[tests$scale == "prior2", ]
 dec <- if (t0$p_rank1 >= 0.05 && t0$R1 >= 0.8) "single_signal_supported" else if (t0$p_rank1 < 0.05 && t0$R1 < 0.8) "departure_from_single_signal" else "inconclusive"
 wr(data.frame(decision = dec, spearman_s_vs_panel_gap = stats::cor(a$f$v * sc, gap_panel, method = "spearman")), "decision")
-print(tests, digits = 3); print(utils::read.csv(file.path(OUT, "rank1_loadings.csv")), digits = 3); print(dec)
+print(tests, digits = 3); print(utils::read.csv(file.path(OUT, "gse191317_rank1_loadings.csv")), digits = 3); print(dec)
