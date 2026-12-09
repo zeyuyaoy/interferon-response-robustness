@@ -6,7 +6,7 @@ load_kang <- function(path, fetch = muscData::Kang18_8vs8) {
 }
 
 MONO <- "mono"; NK <- "nk"
-LIN <- c(mono = "CD14+ monocytes", nk = "NK cells")
+LIN <- c(mono = "CD14⁺ monocytes", nk = "NK cells")
 
 .status <- new.env()
 .status$rows <- list()

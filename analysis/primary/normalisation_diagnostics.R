@@ -44,14 +44,14 @@ run_component("tmm_diagnostics", function() {
   P$gene_class <- factor(c(other = "Other kept genes", hallmark_linked = "Hallmark-linked (non-core)", core = "Core")[P$gene_class],
                          c("Other kept genes", "Hallmark-linked (non-core)", "Core"))
   g <- ggplot(P[P$gene_class != "Core",], aes(logfc, donor, fill = gene_class)) +
-    geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-    geom_boxplot(outlier.shape = NA, width = .7, linewidth = .3, colour = COL[["ink"]], position = position_dodge(width = .8)) +
-    geom_point(data = P[P$gene_class == "Core",], aes(logfc, donor), inherit.aes = FALSE, colour = COL[["ink"]],
-               size = .9, alpha = .7) +
-    scale_fill_manual(values = unname(COL[c("light", "blue")]), name = NULL) +
+    geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+    geom_boxplot(outlier.shape = NA, width = .7, linewidth = .3, colour = PAL[["primary"]], position = position_dodge(width = .8)) +
+    geom_point(data = P[P$gene_class == "Core",], aes(logfc, donor, shape = "Core genes"), inherit.aes = FALSE, colour = PAL[["primary"]], size = .9) +
+    scale_shape_manual(values = c("Core genes" = 16), name = NULL) +
+    scale_fill_manual(values = unname(PAL[c("reference", "secondary")]), name = NULL) +
     facet_wrap(~lineage) +
     coord_cartesian(xlim = c(-3, 10)) +
-    labs(x = "Stim − ctrl logCPM per kept gene (TMM, prior.count 2); dots: core genes", y = "Donor")
+    labs(x = "IFN-β − untreated per kept gene (log₂ CPM; TMM, prior count 2)", y = "Donor")
   save_fig(g, "tmm_logfc", 7.6, 4.6)
 })
 

@@ -51,10 +51,12 @@ run_component("figure_subsampling", function() {
     s <- do.call(rbind, sub_all); s$prior_count <- factor(s$prior_count)
     g <- ggplot(s[!is.na(s$theta),], aes(theta, fill = prior_count)) +
       geom_histogram(bins = 30, alpha = .6, position = "identity") +
-      geom_vline(xintercept = th, linetype = 2, colour = COL[["ink"]]) +
-      scale_fill_manual(values = unname(COL[c("blue", "orange")])) +
-      labs(x = sprintf("θ, balanced subsample (%d cells/group; dashed: full data)", s$target[1]),
-           y = "Draws", fill = "prior.count")
+      geom_vline(data = data.frame(x = th), aes(xintercept = x, linetype = "Full data"), colour = PAL[["primary"]]) +
+      scale_linetype_manual(values = c("Full data" = "dashed"), name = NULL) +
+      scale_fill_manual(values = unname(PAL[c("primary", "ifnl")])) +
+      theme(legend.title = element_text(size = 8)) +
+      labs(x = bquote(.(THETA) * ", balanced subsample of" ~ .(s$target[1]) ~ "cells per group (log₂)"),
+           y = "Draws", fill = "Prior count")
     save_fig(g, "subsampling", 6, 4)
   }
 })

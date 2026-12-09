@@ -59,12 +59,12 @@ ST$primary <- run_component("primary_estimate", function() {
                    lo = c(rep(NA, n), ci[1]), hi = c(rep(NA, n), ci[2]), type = c(rep("donor", n), "theta"))
   pd$label <- factor(pd$label, levels = pd$label)
   g <- ggplot(pd, aes(est, label)) +
-    geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-    geom_errorbar(aes(xmin = lo, xmax = hi), width = .25, orientation = "y", colour = COL[["ink"]],
+    geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+    geom_errorbar(aes(xmin = lo, xmax = hi), width = .25, orientation = "y", colour = PAL[["primary"]],
                   linewidth = .6, na.rm = TRUE) +
-    geom_point(aes(shape = type), size = 2.6, colour = COL[["blue"]]) +
+    geom_point(aes(shape = type), size = 2.6, colour = PAL[["primary"]]) +
     scale_shape_manual(values = c(donor = 16, theta = 18), guide = "none") +
-    labs(x = "Monocyte minus NK core-ISG induction, δ_d (log2)", y = NULL)
+    labs(x = contrast_axis(DELTA_D), y = NULL)
   save_fig(g, "donor_contrasts", 6.2, 3.8)
 
   fit

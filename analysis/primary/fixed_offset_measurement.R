@@ -124,13 +124,13 @@ run_component("fixed_offset_measurement", function() {
   seg <- reshape(pd[, c("donor", "delta", "m")], idvar = "donor", timevar = "m", direction = "wide")
   names(seg) <- c("donor", "a", "b")
   g <- ggplot(pd, aes(delta, donor)) +
-    geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-    geom_segment(data = seg, aes(x = a, xend = b, y = donor, yend = donor), colour = COL[["light"]], linewidth = .8) +
+    geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+    geom_segment(data = seg, aes(x = a, xend = b, y = donor, yend = donor), colour = PAL[["reference"]], linewidth = .8) +
     geom_errorbar(aes(xmin = lo, xmax = hi, colour = m), width = .25, orientation = "y", linewidth = .5,
                   position = position_dodge(width = .5), na.rm = TRUE) +
     geom_point(aes(colour = m, shape = m), size = 2.4, position = position_dodge(width = .5)) +
-    scale_colour_manual(values = unname(COL[c("blue", "orange")]), name = NULL) +
-    scale_shape_manual(values = c(16, 17), name = NULL) +
-    labs(x = "Monocyte minus NK core-ISG induction, δ_d (log2)", y = NULL)
+    scale_colour_manual(values = unname(PAL[c("primary", "secondary")]), name = NULL, labels = pretty_label) +
+    scale_shape_manual(values = c(16, 17), name = NULL, labels = pretty_label) +
+    labs(x = contrast_axis(DELTA_D), y = NULL)
   save_fig(g, "fixed_offset_donor_contrasts", 6.6, 4.2)
 })

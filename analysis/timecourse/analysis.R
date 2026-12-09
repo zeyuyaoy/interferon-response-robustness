@@ -248,45 +248,51 @@ out(logo, "leave_one_gene_out"); out(subs, "subsamples"); out(summary_tab, "summ
 out(traj_mean, "trajectory_mean")
 out(data.frame(n = nrow(groups), traj_profiles = ncol(PBT$counts)), "fit_sizes")
 
-LCOL <- c(mono = COL[["blue"]], nk = COL[["orange"]])
-LLAB <- c(mono = "CD14 monocytes", nk = "NK cells")
+LCOL <- PAL[c("mono", "nk")]
+LLAB <- c(mono = "CD14⁺ monocytes", nk = "NK cells")
 BR <- c(0, 1, 2, 4, 8, 12, 24, 36)
 tl <- rbind(data.frame(donor = traj$donor, time_h = traj$time_h, lineage = MONO, R = traj$R_mono),
             data.frame(donor = traj$donor, time_h = traj$time_h, lineage = NK, R = traj$R_nk),
             data.frame(donor = rep(unique(traj$donor), 2), time_h = 0, lineage = rep(c(MONO, NK), each = 3), R = 0))
 tl <- tl[order(tl$donor, tl$lineage, tl$time_h),]
 g1 <- ggplot(tl, aes(time_h, R, colour = lineage)) +
-  geom_vline(xintercept = c(4, 24), colour = COL[["light"]], linetype = "dashed", linewidth = .3) +
+  geom_vline(xintercept = c(4, 24), colour = PAL[["reference"]], linetype = "dashed", linewidth = .3) +
   geom_line(linewidth = .5) +
   geom_point(size = 1.6) +
   facet_wrap(~donor, nrow = 1) +
   scale_x_continuous(trans = "sqrt", breaks = BR) +
   scale_colour_manual(values = LCOL, labels = LLAB, name = NULL) +
-  labs(x = "Hours of IFN-β exposure (square-root scale)", y = "Mean panel induction vs 0h, R (log2)")
+  labs(x = "Hours of IFN-β exposure (square-root scale)", y = bquote("Mean panel induction from 0 h," ~ italic(R) ~ "(log₂)"))
 save_fig(g1, "trajectories", 7.5, 3.2)
 
 g2 <- ggplot(traj, aes(time_h, delta)) +
-  geom_hline(yintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-  geom_vline(xintercept = c(4, 24), colour = COL[["light"]], linetype = "dashed", linewidth = .3) +
-  geom_line(aes(group = donor), colour = COL[["light"]], linewidth = .5) +
-  geom_point(aes(shape = donor), colour = COL[["ink"]], size = 1.8) +
-  geom_line(data = traj_mean[traj_mean$n_donors == 3,], aes(time_h, theta), colour = COL[["blue"]], linewidth = .8) +
+  geom_hline(yintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+  geom_vline(xintercept = c(4, 24), colour = PAL[["reference"]], linetype = "dashed", linewidth = .3) +
+  geom_line(aes(group = donor), colour = PAL[["reference"]], linewidth = .5) +
+  geom_point(aes(shape = donor), colour = PAL[["primary"]], size = 1.8) +
+  geom_line(data = traj_mean[traj_mean$n_donors == 3,], aes(time_h, theta, linetype = "Mean of 3 donors"), colour = PAL[["primary"]], linewidth = .8) +
+  scale_linetype_manual(values = c("Mean of 3 donors" = "solid"), name = NULL) +
   scale_x_continuous(trans = "sqrt", breaks = BR) +
   scale_shape_manual(values = c(16, 1, 17), name = NULL) +
-  labs(x = "Hours of IFN-β exposure (square-root scale)", y = "δ_d(t), monocyte minus NK (log2)")
+  labs(x = "Hours of IFN-β exposure (square-root scale)", y = contrast_axis(quote(italic("δ")[italic(d)](italic(t)))))
 save_fig(g2, "delta_trajectory", 5.2, 3.4)
 
+SETTING_LABELS <- c(primary = "Primary", prior_0.5 = "Prior count 0.5", log2_cpm_plus_1 = "log₂(CPM + 1)",
+                    ref_0h_library_1 = "0 h library 1 as reference", ref_0h_library_2 = "0 h library 2 as reference",
+                    mono_cd14_or_cd16 = "CD14⁺ or CD16⁺ monocytes")
+stopifnot(all(names(S) %in% names(SETTING_LABELS)))
 dp <- tc_tab
 dp$time <- factor(dp$time, levels = c(EARLY, LATE))
 dp$setting <- factor(dp$setting, levels = names(S),
-                     labels = sprintf("%s\nΓ = %.2f", names(S), sens$Gamma[match(names(S), sens$setting)]))
+                     labels = sprintf("%s\nΓ = %.2f", SETTING_LABELS[names(S)], sens$Gamma[match(names(S), sens$setting)]))
 g3 <- ggplot(dp, aes(time, delta, group = donor)) +
-  geom_hline(yintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-  geom_line(colour = COL[["light"]], linewidth = .5) +
-  geom_point(aes(shape = donor), colour = COL[["ink"]], size = 1.8) +
+  geom_hline(yintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+  geom_line(colour = PAL[["reference"]], linewidth = .5) +
+  geom_point(aes(shape = donor), colour = PAL[["primary"]], size = 1.8) +
   facet_wrap(~setting, nrow = 2) +
   scale_shape_manual(values = c(16, 1, 17), name = NULL) +
-  labs(x = NULL, y = "δ_d(t) (log2)")
+  scale_x_discrete(labels = function(x) sub("h$", " h", x)) +
+  labs(x = NULL, y = contrast_axis(quote(italic("δ")[italic(d)](italic(t)))))
 save_fig(g3, "paired_4h_24h", 7, 4.6)
 
 b0 <- base[base$time == "0h",]
@@ -296,18 +302,19 @@ g4a <- ggplot(b0, aes(gene, cpm, colour = lineage)) +
   scale_y_log10() +
   scale_colour_manual(values = LCOL, labels = LLAB, name = NULL) +
   scale_shape_manual(values = c(16, 1, 17), name = NULL) +
-  labs(x = NULL, y = "0h pseudobulk CPM") +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  labs(x = NULL, y = "Pseudobulk CPM at 0 h") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, face = "italic"))
 save_fig(g4a, "baseline", 5.2, 3.4)
 cb <- contrib
 cb$gene <- factor(cb$gene, levels = cb$gene[order(cb$contribution)])
 g4b <- ggplot(cb, aes(contribution, gene)) +
-  geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-  geom_col(fill = COL[["blue"]], width = .6) +
-  labs(x = "Contribution to Γ (gene γ_g / 10)", y = NULL)
+  geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+  geom_col(fill = PAL[["primary"]], width = .6) +
+  labs(x = bquote("Contribution to Γ (" * italic("γ")[italic(g)] / 10 * ", log₂)"), y = NULL) +
+  theme(axis.text.y = element_text(face = "italic"))
 save_fig(g4b, "gene_contributions", 4.2, 3.4)
 combine_figs(list(baseline = ST$figs$baseline, gene_contributions = ST$figs$gene_contributions),
-             file.path(CFG$figures_dir, "baseline_and_contributions.png"), ncol = 2, text = 10)
+             file.path(CFG$figures_dir, "baseline_and_contributions.png"), ncol = 2)
 unlink(file.path(CFG$figures_dir, c("baseline.png", "gene_contributions.png")))
 
 finish()

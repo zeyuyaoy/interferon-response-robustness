@@ -3,7 +3,7 @@ suppressPackageStartupMessages(library(ggplot2))
 PCS <- c(CFG$prior_count, CFG$prior_count_sens)
 core <- ST$core_rows
 fit <- setNames(list(ST$primary, ST$fit_sens), as.character(PCS))
-pcf <- function(x) factor(paste("prior.count", x), paste("prior.count", PCS))
+pcf <- function(x) factor(paste("Prior count", x), paste("Prior count", PCS))
 
 run_component("pseudocount_subsampling", function() {
   need_fits()
@@ -88,10 +88,10 @@ run_component("pseudocount_subsampling", function() {
   g <- ggplot(ind, aes(lineage, R, colour = pc)) +
     geom_point(position = position_dodge(width = .5), size = 1.4, alpha = .55) +
     geom_point(data = mn, position = position_dodge(width = .5), size = 4, shape = 95) +
-    scale_colour_manual(values = unname(COL[c("blue", "orange")]), name = NULL) +
+    scale_colour_manual(values = unname(PAL[c("primary", "ifnl")]), name = NULL) +
     facet_wrap(~setting) +
     scale_y_continuous(limits = c(0, NA)) +
-    labs(x = NULL, y = "Induction R, log2 (bar: mean)")
+    labs(x = NULL, y = bquote("Induction" ~ italic(R) * "; bar, mean (log₂)"))
   save_fig(g, "lineage_induction", 7.2, 4)
 
   da <- dec[dec$setting == "all_cells",]
@@ -99,15 +99,17 @@ run_component("pseudocount_subsampling", function() {
               data.frame(dec[, c("setting", "gene")], part = "NK induction (sign flipped)", value = dec$from_nk))
   dd$gene <- factor(dd$gene, levels = da$gene[order(da$contribution)])
   dth <- tapply(dec$contribution, dec$setting, sum)
-  dd$setting <- sprintf("%s: Δθ = %.3f", c(all_cells = "All cells", subsample = "Subsamples (mean)")[dd$setting],
-                        dth[dd$setting])
+  dd$setting <- minus_sign(sprintf("%s: Δθ = %.3f", c(all_cells = "All cells", subsample = "Subsamples (mean)")[dd$setting],
+                        dth[dd$setting]))
   tot <- aggregate(value ~ setting + gene, dd, sum)
   g <- ggplot(dd, aes(value, gene, fill = part)) +
-    geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
+    geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
     geom_col(width = .7, colour = "white", linewidth = .5) +
-    geom_point(data = tot, aes(value, gene), inherit.aes = FALSE, shape = 21, fill = "white", colour = "black", size = 1.8) +
-    scale_fill_manual(values = unname(COL[c("blue", "orange")]), name = NULL) +
+    geom_point(data = tot, aes(value, gene, shape = "Net per gene"), inherit.aes = FALSE, fill = "white", colour = PAL[["primary"]], size = 1.8) +
+    scale_shape_manual(values = c("Net per gene" = 21), name = NULL) +
+    scale_fill_manual(values = unname(PAL[c("mono", "nk")]), name = NULL) +
     facet_wrap(~setting) +
-    labs(x = "Contribution to θ(prior 2) − θ(prior 0.5), log2; dot: net per gene", y = NULL)
+    theme(axis.text.y = element_text(face = "italic")) +
+    labs(x = bquote("Contribution to" ~ .(THETA) * "(prior count 2) −" ~ .(THETA) * "(prior count 0.5) (log₂)"), y = NULL)
   save_fig(g, "gene_decomposition", 7.6, 4.2)
 })

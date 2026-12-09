@@ -200,37 +200,38 @@ th <- utils::read.csv("results/hirisa/h2_theta.csv")$theta[1]
 add("pseudobulk mean gene contrast equals recorded theta", abs(mean(cmp$pb_theta_g_mono_minus_nk) - th) < 1e-6, round(th, 3))
 out(sm, "summary_metrics.csv")
 
-lv <- c(mono = "CD14 monocytes", nk = "NK cells")
+lv <- c(mono = "CD14⁺ monocytes", nk = "NK cells")
 pa <- rbind(data.frame(gene = core, lineage = lv[["mono"]], pb = cmp$pb_mono_induction_mean, mast = cmp$mast_mono_median_log2fc,
                        lo = cmp$mast_mono_min_log2fc),
             data.frame(gene = core, lineage = lv[["nk"]], pb = cmp$pb_nk_induction_mean, mast = cmp$mast_nk_median_log2fc,
                        lo = cmp$mast_nk_min_log2fc))
 ga <- ggplot(pa, aes(pb, mast, colour = lineage)) +
-  geom_abline(slope = 1, intercept = 0, colour = COL[["light"]], linetype = "dashed", linewidth = .4) +
+  geom_abline(data = data.frame(a = 0), aes(intercept = a, slope = 1, linetype = "Identity (scales differ)"), colour = PAL[["secondary"]], linewidth = .4) +
+  scale_linetype_manual(values = c("Identity (scales differ)" = "dashed"), name = NULL) +
   geom_linerange(aes(ymin = lo, ymax = mast), alpha = .5, linewidth = .5) +
   geom_point(size = 2) +
-  geom_text(aes(label = gene), size = 2.4, vjust = -.8, show.legend = FALSE) +
-  scale_colour_manual(values = stats::setNames(unname(COL[c("orange", "blue")]), unname(lv)), name = NULL) +
-  labs(x = "Pseudobulk induction, mean over 5 donors (log2 CPM, prior 2)",
-       y = "MAST median log2FC\n(bar: to donor minimum)",
-       subtitle = "Dashed identity line for orientation only; the two scales differ")
+  ggrepel::geom_text_repel(aes(label = gene), size = 2.4, family = FONT, fontface = "italic", seed = 1, segment.size = .2, show.legend = FALSE) +
+  scale_colour_manual(values = stats::setNames(unname(PAL[names(lv)]), unname(lv)), name = NULL) +
+  labs(x = "Pseudobulk induction, mean of 5 donors (log₂ CPM)",
+       y = "MAST log₂ fold change\n(median; bar to donor minimum)")
 o <- core[order(cmp$pb_theta_g_mono_minus_nk)]
-pb2 <- rbind(data.frame(gene = core, method = "Pseudobulk: mean mono - NK induction", v = cmp$pb_theta_g_mono_minus_nk),
+pb2 <- rbind(data.frame(gene = core, method = "Pseudobulk: mean induction difference", v = cmp$pb_theta_g_mono_minus_nk),
              data.frame(gene = core, method = "MAST: difference of medians", v = cmp$mast_diff_of_medians_mono_minus_nk))
 pb2$gene <- factor(pb2$gene, levels = o)
 gb <- ggplot(pb2, aes(v, gene, shape = method, colour = method)) +
-  geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-  geom_line(aes(group = gene), colour = COL[["light"]], orientation = "y") +
+  geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+  geom_line(aes(group = gene), colour = PAL[["reference"]], orientation = "y") +
   geom_point(size = 2.2) +
-  scale_colour_manual(values = c(COL[["ink"]], COL[["blue"]]), name = NULL) +
+  scale_colour_manual(values = unname(PAL[c("secondary", "primary")]), name = NULL) +
   scale_shape_manual(values = c(17, 16), name = NULL) +
-  labs(x = "Monocyte minus NK, per gene (log2)", y = NULL) +
+  labs(x = "Monocyte − NK, per gene (log₂)", y = NULL) +
+  theme(axis.text.y = element_text(face = "italic")) +
   guides(colour = guide_legend(ncol = 1), shape = guide_legend(ncol = 1))
 finish()
 save_fig(ga, "mast_vs_pseudobulk_induction", 5.6, 4.6)
 save_fig(gb, "mast_vs_pseudobulk_lineage_difference", 4.6, 4.6)
 combine_figs(ST$figs[c("mast_vs_pseudobulk_induction", "mast_vs_pseudobulk_lineage_difference")],
-             file.path(CFG$figures_dir, "mast_vs_pseudobulk.png"), ncol = 2, text = 11)
+             file.path(CFG$figures_dir, "mast_vs_pseudobulk.png"), ncol = 2)
 unlink(file.path(CFG$figures_dir, c("mast_vs_pseudobulk_induction.png", "mast_vs_pseudobulk_lineage_difference.png")))
 inp <- c("analysis/inputs/core_isgs.tsv", "results/hirisa/h2_gene_decomposition.csv", "results/hirisa/h2_baseline.csv",
          "results/hirisa/h2_library.csv", "results/hirisa/h2_theta.csv", man$file[man$verified_on_rerun])

@@ -26,39 +26,39 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHwyODMuNDZ8MC4wMHwxMTMuMzk=)'>
-<rect x='-0.000000000000032' y='0.000000000000014' width='283.46' height='113.39' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<rect x='-0.000000000000032' y='0.00' width='283.46' height='113.39' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
 </g>
 <defs>
-  <clipPath id='cpMTI4LjE0fDI3OS40OHwyLjk5fDkxLjg3'>
-    <rect x='128.14' y='2.99' width='151.34' height='88.88' />
+  <clipPath id='cpMTI4LjM4fDI3OS40OHwyLjk5fDkxLjY4'>
+    <rect x='128.38' y='2.99' width='151.10' height='88.69' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMTI4LjE0fDI3OS40OHwyLjk5fDkxLjg3)'>
-<rect x='128.14' y='2.99' width='151.34' height='88.88' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
-<line x1='135.02' y1='91.87' x2='135.02' y2='2.99' style='stroke-width: 0.64; stroke: #737373; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
-<polyline points='272.60,27.23 272.60,27.23 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='272.60,27.23 188.03,27.23 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='188.03,27.23 188.03,27.23 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='256.50,67.63 256.50,67.63 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='256.50,67.63 180.70,67.63 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='180.70,67.63 180.70,67.63 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
-<polygon points='239.33,29.90 242.00,27.23 239.33,24.56 236.65,27.23 ' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #222222;' />
-<polygon points='225.16,70.30 227.83,67.63 225.16,64.95 222.49,67.63 ' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #222222;' />
+<g clip-path='url(#cpMTI4LjM4fDI3OS40OHwyLjk5fDkxLjY4)'>
+<rect x='128.38' y='2.99' width='151.10' height='88.69' style='stroke-width: 0.68; stroke: none; fill: #FFFFFF;' />
+<line x1='135.25' y1='91.68' x2='135.25' y2='2.99' style='stroke-width: 0.64; stroke: #737373; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<polyline points='272.61,27.18 272.61,27.18 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='272.61,27.18 188.18,27.18 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='188.18,27.18 188.18,27.18 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='256.53,67.49 256.53,67.49 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='256.53,67.49 180.85,67.49 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='180.85,67.49 180.85,67.49 ' style='stroke-width: 0.85; stroke: #222222; stroke-linecap: butt;' />
+<polygon points='239.39,29.85 242.06,27.18 239.39,24.50 236.72,27.18 ' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #222222;' />
+<polygon points='225.24,70.17 227.92,67.49 225.24,64.82 222.57,67.49 ' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #222222;' />
 </g>
 <g clip-path='url(#cpMC4wMHwyODMuNDZ8MC4wMHwxMTMuMzk=)'>
-<polyline points='128.14,91.87 128.14,2.99 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: square;' />
-<text x='125.25' y='70.13' text-anchor='end' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='122.27px' lengthAdjust='spacingAndGlyphs'>Hallmark IFN-α minus panel (66 genes)</text>
-<text x='125.25' y='29.73' text-anchor='end' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='62.22px' lengthAdjust='spacingAndGlyphs'>Ten-gene ISG panel</text>
-<polyline points='126.65,67.63 128.14,67.63 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='126.65,27.23 128.14,27.23 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='128.14,91.87 279.48,91.87 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: square;' />
-<polyline points='135.02,93.36 135.02,91.87 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='183.56,93.36 183.56,91.87 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
-<polyline points='232.10,93.36 232.10,91.87 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
-<text x='135.02' y='99.77' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='183.56' y='99.77' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='232.10' y='99.77' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Arial";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='203.81' y='108.71' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Arial";' textLength='117.47px' lengthAdjust='spacingAndGlyphs'>Variance ratio (log₂ R848 / IFN-β)</text>
+<polyline points='128.38,91.68 128.38,2.99 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: square;' />
+<text x='125.49' y='70.01' text-anchor='end' style='font-size: 7.00px;fill: #222222; font-family: "Helvetica";' textLength='122.50px' lengthAdjust='spacingAndGlyphs'>Hallmark IFN-α minus panel (66 genes)</text>
+<text x='125.49' y='29.69' text-anchor='end' style='font-size: 7.00px;fill: #222222; font-family: "Helvetica";' textLength='62.22px' lengthAdjust='spacingAndGlyphs'>Ten-gene ISG panel</text>
+<polyline points='126.88,67.49 128.38,67.49 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='126.88,27.18 128.38,27.18 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='128.38,91.68 279.48,91.68 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: square;' />
+<polyline points='135.25,93.18 135.25,91.68 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='183.71,93.18 183.71,91.68 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
+<polyline points='232.17,93.18 232.17,91.68 ' style='stroke-width: 0.64; stroke: #222222; stroke-linecap: butt;' />
+<text x='135.25' y='99.60' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Helvetica";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='183.71' y='99.60' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Helvetica";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='232.17' y='99.60' text-anchor='middle' style='font-size: 7.00px;fill: #222222; font-family: "Helvetica";' textLength='3.89px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='203.93' y='108.63' text-anchor='middle' style='font-size: 8.00px;fill: #222222; font-family: "Helvetica";' textLength='117.75px' lengthAdjust='spacingAndGlyphs'>Variance ratio (log₂ R848 / IFN-β)</text>
 </g>
 </g>
 </svg>

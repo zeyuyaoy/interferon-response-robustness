@@ -284,13 +284,13 @@ o <- res$all_donors$p2$delta; pd$donor <- factor(pd$donor, levels = o$donor[orde
 th <- theta_tab[theta_tab$donor_set == "all_donors",]
 th$transformation <- factor(th$transformation, levels = unname(TR))
 g <- ggplot(pd, aes(delta, donor)) +
-  geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-  geom_line(aes(group = donor), colour = COL[["light"]], linewidth = .5, orientation = "y") +
+  geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+  geom_line(aes(group = donor), colour = PAL[["reference"]], linewidth = .5, orientation = "y") +
   geom_point(aes(shape = transformation, colour = transformation), size = 2.4) +
   geom_vline(data = th, aes(xintercept = theta, colour = transformation), linetype = "dashed", linewidth = .4) +
-  scale_colour_manual(values = stats::setNames(unname(COL[c("blue", "light", "orange")]), unname(TR)), name = NULL) +
-  scale_shape_manual(values = stats::setNames(c(16, 1, 17), unname(TR)), name = NULL) +
-  labs(x = "Monocyte minus NK panel induction, δ_d (log2)", y = "Donor (HIRISA)")
+  scale_colour_manual(values = stats::setNames(unname(PAL[c("primary", "primary", "secondary")]), unname(TR)), name = NULL, labels = pretty_label) +
+  scale_shape_manual(values = stats::setNames(c(16, 1, 17), unname(TR)), name = NULL, labels = pretty_label) +
+  labs(x = contrast_axis(DELTA_D), y = "Donor (HIRISA)")
 
 finish()
 save_fig(g, "donor_contrasts", 6.4, 3.4)

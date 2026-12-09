@@ -57,9 +57,10 @@ run_component("figure_reference", function() {
   th <- ST$primary$theta
   if (!is.null(ST$ref)) {
     g <- ggplot(data.frame(theta = ST$ref$theta), aes(theta)) +
-      geom_histogram(bins = 40, fill = COL[["light"]], colour = "white", linewidth = .2) +
-      geom_vline(xintercept = th, colour = COL[["blue"]], linewidth = .9) +
-      labs(x = "θ of an expression-matched reference panel (line: core ISG θ)", y = "Panels")
+      geom_histogram(bins = 40, fill = PAL[["reference"]], colour = "white", linewidth = .2) +
+      geom_vline(data = data.frame(x = th), aes(xintercept = x, linetype = "Core ISG panel"), colour = PAL[["primary"]], linewidth = .9) +
+      scale_linetype_manual(values = c("Core ISG panel" = "solid"), name = NULL) +
+      labs(x = bquote(.(THETA) ~ "of an expression-matched reference panel (log₂)"), y = "Panels")
     save_fig(g, "reference", 6.2, 3.6)
   }
 })

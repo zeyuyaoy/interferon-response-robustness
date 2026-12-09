@@ -4,7 +4,7 @@ PCS <- c(CFG$prior_count, CFG$prior_count_sens)
 core <- ST$core_rows
 fit <- setNames(list(ST$primary, ST$fit_sens), as.character(PCS))
 pb <- ST$primary$pb; pm <- pb$meta
-pcf <- function(x) factor(paste("prior.count", x), paste("prior.count", PCS))
+pcf <- function(x) factor(paste("Prior count", x), paste("Prior count", PCS))
 
 run_component("level_decomposition", function() {
   need_fits()
@@ -54,23 +54,24 @@ run_component("level_decomposition", function() {
                  arrow = arrow(length = unit(.12, "cm"), type = "closed")) +
     geom_point(aes(logcpm_ctrl, y, colour = lineage), shape = 21, fill = "white", size = 1.7) +
     scale_y_continuous(breaks = seq_along(ord), labels = ord) +
-    scale_colour_manual(values = unname(COL[c("blue", "orange")]), name = NULL) +
+    scale_colour_manual(values = unname(PAL[c("mono", "nk")]), name = NULL) +
     facet_wrap(~pc) +
-    labs(x = "Donor-mean logCPM (circle: control; arrow head: stimulated)", y = NULL)
+    labs(x = "Donor mean, untreated (circle) to IFN-β (arrow head) (log₂ CPM)", y = NULL)
   save_fig(g, "baseline_stimulated", 7.6, 5)
 
-  d4 <- rbind(data.frame(W[, c("prior_count", "donor")], part = "Stimulated level, mono − NK", value = W$stim_diff),
-              data.frame(W[, c("prior_count", "donor")], part = "Minus control level, −(mono − NK)", value = -W$ctrl_diff),
-              data.frame(W[, c("prior_count", "donor")], part = "δ_d (sum of the two)", value = W$delta))
+  d4 <- rbind(data.frame(W[, c("prior_count", "donor")], part = "IFN-β difference, monocyte − NK", value = W$stim_diff),
+              data.frame(W[, c("prior_count", "donor")], part = "Minus untreated difference, monocyte − NK", value = -W$ctrl_diff),
+              data.frame(W[, c("prior_count", "donor")], part = "Sum", value = W$delta))
   d4$part <- factor(d4$part, levels = unique(d4$part)); d4$pc <- pcf(d4$prior_count)
   d4$donor <- factor(d4$donor, levels = ST$donor_order)
+  sum_label <- function(x) as.expression(lapply(x, function(l) if (l == "Sum") bquote(.(DELTA_D) ~ "(sum of the two)") else l))
   g <- ggplot(d4, aes(value, donor, colour = part, shape = part)) +
-    geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
+    geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
     geom_point(size = 2.2) +
     facet_wrap(~pc) +
-    scale_colour_manual(values = unname(COL[c("orange", "blue", "ink")]), name = NULL) +
-    scale_shape_manual(values = c(17, 16, 4), name = NULL) +
+    scale_colour_manual(values = unname(PAL[c("ifnb", "untreated", "primary")]), name = NULL, labels = sum_label) +
+    scale_shape_manual(values = c(17, 16, 4), name = NULL, labels = sum_label) +
     guides(colour = guide_legend(ncol = 2), shape = guide_legend(ncol = 2)) +
-    labs(x = "log2 (mean over the ten core genes)", y = "Donor")
+    labs(x = "Mean over the ten core genes (log₂)", y = "Donor")
   save_fig(g, "level_decomposition", 7.6, 4.4)
 })

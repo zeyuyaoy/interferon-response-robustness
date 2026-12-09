@@ -57,14 +57,14 @@ run_component("figure_sensitivity", function() {
   th <- ST$primary$theta
   if (length(SENS)) {
     s <- do.call(rbind, SENS)
-    s$label <- c(primary = sprintf("Primary (pc %s)", CFG$prior_count), prior_count_0.5 = sprintf("prior.count %s", CFG$prior_count_sens),
+    s$label <- c(primary = sprintf("Primary (prior count %s)", CFG$prior_count), prior_count_0.5 = sprintf("Prior count %s", CFG$prior_count_sens),
                  qc_upper_umi = "Upper-UMI QC filter")[s$analysis]
     s$label[is.na(s$label)] <- s$analysis[is.na(s$label)]
     g <- ggplot(s, aes(theta, reorder(label, theta))) +
-      geom_vline(xintercept = 0, colour = COL[["grey"]], linewidth = .4) +
-      geom_point(size = 2.6, colour = COL[["blue"]]) +
+      geom_vline(xintercept = 0, colour = PAL[["secondary"]], linewidth = .4) +
+      geom_point(size = 2.6, colour = PAL[["primary"]]) +
       scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-      labs(x = "θ, all cells", y = NULL)
+      labs(x = bquote(.(THETA) * ", all cells (log₂)"), y = NULL)
     save_fig(g, "sensitivity", 4.5, 3.5)
   }
 })

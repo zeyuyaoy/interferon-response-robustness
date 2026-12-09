@@ -1,4 +1,4 @@
-source("analysis/figures/utils_figures.R")
+source("analysis/shared/utils_figures.R")
 
 OUT <- "results/figures"
 individual_exports <- "--individual-exports" %in% commandArgs(trailingOnly = TRUE)
@@ -10,11 +10,11 @@ paired_theme <- theme(panel.grid.major.y = element_line(colour = PAL[["grid"]], 
 tables <- list()
 uses <- function(name, ...) tables[[name]] <<- c(tables[[name]], ...)
 
-levels_beta <- rd(state, "gse181897-audit", "levels_panel_ifnb_halves.csv")
+levels_beta <- rd(state, "gse181897", "levels_panel_ifnb_halves.csv")
 mono <- subset(levels_beta, lineage == "mono")
 nk <- subset(levels_beta, lineage == "nk")
 stopifnot(identical(mono$donor, nk$donor))
-pool <- rd(state, "gse181897-audit", "theta_pool_aware.csv")
+pool <- rd(state, "gse181897", "theta_pool_aware.csv")
 gse181897 <- data.frame(donor = mono$donor, D_B = mono$B - nk$B, D_S = mono$S - nk$S)
 gse181897$delta <- gse181897$D_S - gse181897$D_B
 stopifnot(abs(mean(gse181897$delta) - pool$theta) < 1e-12, sum(gse181897$delta > 0) == pool$n_positive)
@@ -53,7 +53,7 @@ contrast_donors <- transform(cohort_donors, value = delta)
 contrast_summary <- summarise_t(contrast_donors, "value", "cohort")
 figure <- list()
 side_labels <- function(f, labels) scale_y_discrete(sec.axis = dup_axis(labels = function(x) unname(labels[if (is.numeric(x)) levels(f)[x] else as.character(x)])))
-contrast_labels <- setNames(sprintf("%+.2f  %d/%d", contrast_summary$estimate, contrast_summary$positive, contrast_summary$n), as.character(contrast_summary$cohort))
+contrast_labels <- setNames(minus_sign(sprintf("%+.2f  %d/%d", contrast_summary$estimate, contrast_summary$positive, contrast_summary$n)), as.character(contrast_summary$cohort))
 figure$monocyte_nk_contrast <- donor_forest(contrast_donors, contrast_summary, AXIS$contrast) +
   side_labels(contrast_summary$cohort, contrast_labels) +
   theme(axis.line.y.right = element_blank(), axis.ticks.y.right = element_blank())
@@ -80,7 +80,7 @@ paired_plot <- function(d, colours) {
 figure$donor_scores_untreated_ifnb <- paired_plot(beta_long, STIM_COLOURS) + facet_wrap(~lineage, nrow = 1)
 uses("donor_scores_untreated_ifnb", "stimulated/gse181897/levels_panel_ifnb_halves.csv")
 
-audit <- function(n) rd(state, "gse181897-audit", paste0(n, ".csv"))
+audit <- function(n) rd(state, "gse181897", paste0(n, ".csv"))
 measurement <- function(n) rd(state, "measurement", paste0(n, ".csv"))
 cv <- audit("convergence_panel_ifnb_measurement_aware")
 old <- subset(audit("thinning"), mode == "panel" & stat == "C")
@@ -106,6 +106,7 @@ figure$variance_reduction_estimators <- ggplot(ladder, aes(estimate, method, col
   geom_errorbar(aes(xmin = lo, xmax = hi, linetype = interval), orientation = "y", width = 0, linewidth = 0.4, position = dodge) +
   geom_point(aes(shape = status), size = 1.4, stroke = 0.5, fill = "white", position = dodge) +
   geom_point(data = ceiling_rows, aes(ceiling, method, colour = lineage, group = lineage, shape = "Information ceiling"), inherit.aes = FALSE, size = 1.4, position = dodge) +
+  scale_y_discrete(labels = function(x) as.expression(lapply(x, function(l) if (l == methods[7]) quote("Split-cell moments (" * italic(C)[mom] * ")") else l))) +
   scale_colour_manual(values = LINEAGE_COLOURS) + scale_shape_manual(values = c(Estimate = 16, Unstable = 21, "Information ceiling" = 4)) +
   scale_linetype_manual(values = c("Donor bootstrap" = "solid", "Draw 2.5–97.5%" = "dotted", "Draw minimum–maximum" = "dashed")) +
   guides(colour = guide_legend(order = 1), shape = guide_legend(order = 2), linetype = guide_legend(order = 3)) +
@@ -149,7 +150,7 @@ figure$resting_coordination <- ggplot(rest, aes(observed, condition, colour = li
   geom_segment(aes(x = coherent_median, xend = coherent_q95, yend = condition), colour = PAL[["reference"]], linewidth = 1.6) +
   geom_errorbar(aes(xmin = boot_lo, xmax = boot_hi), orientation = "y", width = 0, linewidth = 0.4) +
   geom_point(size = 1.4) + facet_wrap(~lineage, ncol = 1) +
-  scale_x_log10() + scale_colour_manual(values = LINEAGE_COLOURS, guide = "none") +
+  scale_x_log10(breaks = c(0.01, 0.1, 1), labels = c("0.01", "0.1", "1"), expand = expansion(mult = c(0.05, 0.1))) + scale_colour_manual(values = LINEAGE_COLOURS, guide = "none") +
   labs(x = "Between-gene covariance term (log₂ CPM²)", y = NULL) + theme_publication()
 uses("resting_coordination", "stimulated/context/phase8_absolute_decomposition.csv")
 
@@ -207,8 +208,8 @@ figure$hcd_specification_sensitivity <- ggplot(hcd, aes(theta, label, colour = p
 uses("hcd_specification_sensitivity", "hcd/estimates.csv")
 
 subtype <- subset(rd("results/synthesis/subtypes/subtype_contrasts.csv"), !is.na(theta))
-contrasts <- c(Mono_vs_NK = "All monocytes vs all NK", CD14_vs_NK = "CD14 monocytes vs all NK", CD14_vs_NK_bright = "CD14 vs CD56-bright NK",
-               CD14_vs_NK_dim = "CD14 vs CD56-dim NK", CD16_vs_NK = "CD16 monocytes vs all NK")
+contrasts <- c(Mono_vs_NK = "All monocytes vs all NK", CD14_vs_NK = "CD14⁺ monocytes vs all NK", CD14_vs_NK_bright = "CD14⁺ vs CD56-bright NK",
+               CD14_vs_NK_dim = "CD14⁺ vs CD56-dim NK", CD16_vs_NK = "CD16⁺ monocytes vs all NK")
 subtype$contrast <- factor(contrasts[subtype$contrast], rev(contrasts))
 subtype$transformation <- factor(c(prior2 = "Prior count 2", log2_cpm1 = "log₂(CPM + 1)")[subtype$transformation], c("Prior count 2", "log₂(CPM + 1)"))
 subtype$cohort <- factor(ifelse(subtype$cohort == "HCD", "Cytokine Dictionary", subtype$cohort))
@@ -235,15 +236,13 @@ figure$ifn_route_schematic <- ggplot(routes, aes(x, y)) +
   theme_void(base_family = FONT, base_size = 7) + theme(legend.position = "bottom", legend.title = element_blank(), plot.background = element_rect(fill = "white", colour = NA))
 tables$ifn_route_schematic <- "none (conceptual)"
 
-steps <- data.frame(x = rep(c(1, 2.9, 4.9, 7.1), 2), y = rep(c(2, 1), each = 4), lineage = rep(c("mono", "nk"), each = 4),
-                    text = c("Classical\nmonocytes", "Untreated B\nIFN-β S", "R = S − B\n(10 ISGs)", "δ = R_mono − R_NK", "NK cells", "Untreated B\nIFN-β S", "R = S − B\n(10 ISGs)", ""))
-steps <- steps[steps$text != "", ]
-steps$y[steps$text == "δ = R_mono − R_NK"] <- 1.5
-steps$lineage[steps$text == "δ = R_mono − R_NK"] <- "contrast"
+steps <- data.frame(x = c(1, 2.9, 4.9, 7.1, 1, 2.9, 4.9), y = c(2, 2, 2, 1.5, 1, 1, 1), lineage = c("mono", "mono", "mono", "contrast", "nk", "nk", "nk"))
+scores <- c('atop("Untreated" ~ italic(B), "IFN-β" ~ italic(S))', 'atop(italic(R) == italic(S) - italic(B), "(10 ISGs)")')
+steps$text <- c('atop("Classical", "monocytes")', scores, 'italic("δ") == italic(R)[mono] - italic(R)[NK]', '"NK cells"', scores)
 flow <- data.frame(x = c(1.6, 3.7, 1.6, 3.7, 5.7, 5.7), xend = c(2.2, 4.25, 2.2, 4.25, 6.0, 6.0), y = c(2, 2, 1, 1, 2, 1), yend = c(2, 2, 1, 1, 1.6, 1.4))
 figure$induction_contrast_schematic <- ggplot(steps, aes(x, y)) +
   geom_segment(data = flow, aes(xend = xend, yend = yend), colour = PAL[["secondary"]], linewidth = 0.35, arrow = grid::arrow(length = unit(1.2, "mm"), type = "closed")) +
-  geom_label(aes(label = text, colour = lineage), family = FONT, size = 6.5 / .pt, lineheight = 0.9, linewidth = 0.4, label.padding = unit(1.5, "mm"), fill = "white") +
+  geom_label(aes(label = text, colour = lineage), parse = TRUE, family = FONT, size = 6.5 / .pt, lineheight = 0.9, linewidth = 0.4, label.padding = unit(1.5, "mm"), fill = "white") +
   scale_colour_manual(values = c(mono = PAL[["mono"]], nk = PAL[["nk"]], contrast = PAL[["primary"]]), guide = "none") +
   coord_cartesian(xlim = c(0.3, 8.1), ylim = c(0.55, 2.45), expand = FALSE) +
   theme_void(base_family = FONT, base_size = 7) + theme(plot.background = element_rect(fill = "white", colour = NA))
@@ -301,7 +300,7 @@ induction <- rbind(data.frame(cytokine = ligands$cytokine, lineage = "mono", R =
 induction$lineage <- lineage_factor(induction$lineage)
 figure$ligand_induction <- ggplot(induction, aes(R, cytokine, fill = lineage)) + ref_line() +
   geom_col(position = position_dodge(0.7, reverse = TRUE), width = 0.65) + scale_fill_manual(values = LINEAGE_COLOURS) +
-  labs(x = "Mean ten-gene induction R (log₂)", y = NULL) + theme_publication()
+  labs(x = bquote("Mean ten-gene induction" ~ italic(R) ~ "(log₂)"), y = NULL) + theme_publication()
 uses("ligand_contrasts", "hcd/ligand_summary.csv")
 uses("ligand_induction", "hcd/ligand_summary.csv")
 
@@ -315,7 +314,7 @@ figure$ligand_gene_heatmap <- ggplot(genes, aes(gene, donor, fill = lfc)) + geom
   facet_grid(cytokine ~ lineage, switch = "y") +
   scale_fill_gradient2(low = PAL[["decrease"]], mid = "white", high = PAL[["increase"]], limits = c(-lfc_limit, lfc_limit), name = "log₂ fold change") +
   labs(x = NULL, y = NULL) + theme_publication() +
-  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), axis.line.y = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), axis.line.y = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, face = "italic"),
         strip.text.y.left = element_text(angle = 0, hjust = 1), strip.placement = "outside", panel.spacing.y = unit(1, "pt"),
         legend.title = element_text(size = 7), legend.key.width = unit(14, "pt"), legend.key.height = unit(5, "pt"))
 uses("ligand_gene_heatmap", "hcd/ligand_gene_lfc.csv")
@@ -331,7 +330,7 @@ hcd_long$lineage <- lineage_factor(hcd_long$lineage)
 figure$hcd_baseline_groups <- ggplot(hcd_long, aes(arm, score, group = interaction(donor, lineage), colour = lineage)) +
   geom_line(linewidth = 0.25, alpha = 0.6) + geom_point(size = 0.8) + facet_wrap(~group, nrow = 1) +
   scale_colour_manual(values = LINEAGE_COLOURS) +
-  labs(x = NULL, y = "Ten-gene score (log₂ CPM + 1)") + theme_publication() + paired_theme
+  labs(x = NULL, y = "Ten-gene score, log₂(CPM + 1)") + theme_publication() + paired_theme
 uses("hcd_baseline_groups", "hcd/baseline_stimulated_levels.csv")
 
 phospho <- utils::read.delim("results/synthesis/signalling/mono_vs_nk_comparison.tsv", stringsAsFactors = FALSE)
@@ -359,7 +358,7 @@ figure$count_model_triangulation <- ggplot(count_genes, aes(theta_g.prior2, gamm
   geom_abline(linewidth = 0.3, linetype = "dashed", colour = PAL[["secondary"]]) + ref_line() + ref_line(axis = "y") +
   geom_errorbar(aes(ymin = ci_lower, ymax = ci_upper), width = 0, linewidth = 0.3, colour = PAL[["reference"]]) +
   geom_point(size = 0.9, colour = PAL[["primary"]]) + facet_wrap(~cohort, nrow = 1, scales = "free") +
-  labs(x = "Gene contrast θ_g (log₂ CPM)", y = "Count-model interaction γ_g (log₂)") + theme_publication()
+  labs(x = bquote("Gene contrast" ~ italic("θ")[italic(g)] ~ "(log₂ CPM)"), y = bquote("Count-model interaction" ~ italic("γ")[italic(g)] ~ "(log₂)")) + theme_publication()
 uses("count_model_triangulation", "synthesis/counts/comparison_by_gene.csv")
 
 short_cohort <- setNames(paste0(cohort_meta$name, ", ", sub(",.*", "", cohort_meta$setting)), cohort_meta$code)
@@ -402,10 +401,10 @@ figure$stimulated_vs_untreated_difference <- ggplot(levels_all, aes(D_B, D_S)) +
   geom_abline(linewidth = 0.3, linetype = "dashed", colour = PAL[["secondary"]]) + ref_line(axis = "y") +
   geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = PAL[["secondary"]], linewidth = 0.5) +
   geom_point(size = 0.9, colour = PAL[["primary"]]) + facet_wrap(~context_f, nrow = 1, scales = "free_x", labeller = cohort_strip) +
-  labs(x = "Untreated difference D_B (log₂ CPM)", y = "IFN-β difference D_S (log₂ CPM)") + theme_publication()
+  labs(x = bquote("Untreated difference" ~ italic(D)[italic(B)] ~ "(log₂ CPM)"), y = bquote("IFN-β difference" ~ italic(D)[italic(S)] ~ "(log₂ CPM)")) + theme_publication()
 uses("stimulated_vs_untreated_difference", "stimulated/endpoints/levels_by_donor.csv")
 
-slope_names <- c(slope_S_mono = "Monocyte IFN-β score on untreated score", slope_delta = "Contrast δ on D_B")
+slope_names <- c(slope_S_mono = '"Monocyte IFN-β score on untreated score"', slope_delta = '"Contrast" ~ italic("δ") ~ "on" ~ italic(D)[italic(B)]')
 draws <- subset(rd(state, "simulation", "simulation_draws.csv"), scenario == "endpoint_slope_sweep" & k_wells == 6)
 observed_slopes <- unique(subset(rd(state, "simulation", "simulation_summary.csv"), statistic %in% names(slope_names))[, c("statistic", "observed_hcd")])
 stopifnot(nrow(observed_slopes) == 2, length(unique(draws$beta)) > 1)
@@ -415,8 +414,8 @@ observed_slopes$statistic <- factor(slope_names[observed_slopes$statistic], slop
 figure$endpoint_slope_simulation <- ggplot(slopes, aes(beta, value)) +
   geom_boxplot(outlier.size = 0.3, linewidth = 0.3, fill = "white", colour = PAL[["simulated"]], width = 0.6) +
   geom_hline(data = observed_slopes, aes(yintercept = observed_hcd, linetype = "Observed, Cytokine Dictionary"), colour = PAL[["measured"]], linewidth = 0.4) +
-  scale_linetype_manual(values = "solid") + facet_wrap(~statistic, nrow = 1, scales = "free_y") +
-  labs(x = "Simulated dependence of the IFN-β score on the untreated score (β)", y = "OLS slope") + theme_publication()
+  scale_linetype_manual(values = "solid") + facet_wrap(~statistic, nrow = 1, scales = "free_y", labeller = label_parsed) +
+  labs(x = bquote("Simulated dependence of the IFN-β score on the untreated score (" * italic("β") * ")"), y = "OLS slope") + theme_publication()
 uses("endpoint_slope_simulation", "stimulated/simulation/simulation_draws.csv", "stimulated/simulation/simulation_summary.csv")
 
 programme_names <- c(panel_10 = "Ten-gene panel", hallmark_ifna_minus_panel = "Hallmark IFN-α minus panel", ifna_ifng_shared = "IFN-α and IFN-γ shared",
@@ -430,7 +429,7 @@ lig_state$lineage <- lineage_factor(sub("R_", "", lig_state$quantity))
 figure$ligand_programme_induction <- ggplot(lig_state, aes(ligand, mean, colour = lineage)) + ref_line(axis = "y") +
   geom_errorbar(aes(ymin = ci_lower, ymax = ci_upper), width = 0, linewidth = 0.4, position = position_dodge(0.5)) +
   geom_point(size = 1.2, position = position_dodge(0.5)) + facet_wrap(~programme, ncol = 3) +
-  scale_colour_manual(values = LINEAGE_COLOURS) + labs(x = NULL, y = "Mean induction R (log₂)") + theme_publication() + paired_theme +
+  scale_colour_manual(values = LINEAGE_COLOURS) + labs(x = NULL, y = bquote("Mean induction" ~ italic(R) ~ "(log₂)")) + theme_publication() + paired_theme +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 uses("ligand_programme_induction", "stimulated/ligands/ligand_summary.csv")
 
@@ -443,7 +442,7 @@ figure$ifng_ifnb_paired_contrast <- ggplot(q_donor, aes(Q, programme)) + ref_lin
   geom_point(colour = PAL[["reference"]], size = 0.8, position = position_jitter(height = 0.12, width = 0, seed = 2)) +
   geom_errorbar(data = q_sum, aes(xmin = lo, xmax = hi), orientation = "y", width = 0.25, linewidth = 0.4, colour = PAL[["primary"]]) +
   mean_point(data = q_sum, aes(estimate, programme)) +
-  labs(x = "IFN-γ − IFN-β contrast Q (log₂)", y = NULL) + theme_publication()
+  labs(x = bquote("IFN-γ − IFN-β contrast" ~ italic(Q) ~ "(log₂)"), y = NULL) + theme_publication()
 uses("ifng_ifnb_paired_contrast", "stimulated/ligands/paired_vs_ifnb_by_donor.csv", "stimulated/ligands/paired_vs_ifnb.csv")
 
 gq_names <- c(panel_10 = "Ten-gene panel", hallmark_ifna_minus_panel = "IFN-α minus panel", hallmark_ifng_200 = "Hallmark IFN-γ", ifng_only = "IFN-γ only",
@@ -454,24 +453,24 @@ gq$programme <- factor(gq_names[gq$gene_set], rev(gq_names))
 gq_R <- do.call(rbind, lapply(list(c("IFN-β", "beta"), c("IFN-γ", "gamma")), function(l) rbind(
   data.frame(programme = gq$programme, ligand = l[1], lineage = "mono", R = gq[[paste0("R_mono_", l[2])]]),
   data.frame(programme = gq$programme, ligand = l[1], lineage = "nk", R = gq[[paste0("R_nk_", l[2])]]))))
-hc_all <- subset(rd(state, "cross-cytokine", "convergence_matrix.csv"), ligand %in% c("IFN-beta", "IFN-gamma") & gene_set %in% names(gq_names))
+hc_all <- subset(rd(state, "ligands", "convergence_matrix.csv"), ligand %in% c("IFN-beta", "IFN-gamma") & gene_set %in% names(gq_names))
 hc_R <- data.frame(programme = factor(gq_names[hc_all$gene_set], rev(gq_names)), ligand = ligand_names[hc_all$ligand], lineage = hc_all$lineage, R = hc_all$mean_R)
 gq_both <- rbind(transform(gq_R, cohort = "GSE181897, 9 h"), transform(hc_R, cohort = "Cytokine Dictionary, 24 h"))
 gq_both$lineage <- lineage_factor(gq_both$lineage)
 gq_both$cohort <- factor(gq_both$cohort, c("GSE181897, 9 h", "Cytokine Dictionary, 24 h"))
 figure$ifng_ifnb_gse181897 <- ggplot(gq_both, aes(R, programme, colour = lineage)) + ref_line() + geom_point(size = 1.2) +
   facet_grid(cohort ~ ligand) + scale_colour_manual(values = LINEAGE_COLOURS) +
-  labs(x = "Mean induction R (log₂)", y = NULL) + theme_publication()
+  labs(x = bquote("Mean induction" ~ italic(R) ~ "(log₂)"), y = NULL) + theme_publication()
 gq_labels <- setNames(sprintf("%d/%d", gq$n_positive, gq$n), as.character(gq$programme))
 figure$ifng_ifnb_contrast_gse181897 <- ggplot(gq, aes(Q, programme)) + ref_line() +
   geom_errorbar(aes(xmin = ci_lower, xmax = ci_upper), orientation = "y", width = 0, linewidth = 0.4, colour = PAL[["primary"]]) + mean_point() +
   side_labels(gq$programme, gq_labels) +
-  labs(x = "IFN-γ − IFN-β contrast Q (log₂)", y = NULL) + theme_publication() + theme(axis.line.y.right = element_blank(), axis.ticks.y.right = element_blank())
+  labs(x = bquote("IFN-γ − IFN-β contrast" ~ italic(Q) ~ "(log₂)"), y = NULL) + theme_publication() + theme(axis.line.y.right = element_blank(), axis.ticks.y.right = element_blank())
 uses("ifng_ifnb_gse181897", "stimulated/gse181897/ifn_gamma_minus_beta.csv", "stimulated/ligands/convergence_matrix.csv")
 uses("ifng_ifnb_contrast_gse181897", "stimulated/gse181897/ifn_gamma_minus_beta.csv")
 
 norm_names <- c(tmm_per_lineage = "TMM within lineage (primary)", tmm_joint = "TMM across lineage and condition", reference_genes = "Ten reference genes", raw_cpm = "No normalisation (CPM)")
-nt <- subset(rd(state, "normalisation", "theta_by_normalisation.csv"), gene_set == "panel_10")
+nt <- subset(rd(state, "endpoints", "theta_by_normalisation.csv"), gene_set == "panel_10")
 stopifnot(setequal(nt$method, names(norm_names)))
 nt$method_f <- factor(norm_names[nt$method], rev(norm_names)); nt$context <- cohort_factor(nt$context)
 nt$primary <- nt$method == "tmm_per_lineage"
@@ -482,7 +481,7 @@ figure$normalisation_sensitivity <- ggplot(nt, aes(theta, method_f, colour = pri
   labs(x = AXIS$contrast, y = NULL) + theme_publication() + theme(strip.clip = "off", plot.margin = margin(3, 12, 3, 3))
 uses("normalisation_sensitivity", "stimulated/endpoints/theta_by_normalisation.csv")
 
-traj <- subset(rd(state, "dose-time", "gse226572_trajectories.csv"), gene_set == "panel_10")
+traj <- subset(rd(state, "ligands", "gse226572_trajectories.csv"), gene_set == "panel_10")
 hours <- setdiff(sort(unique(traj$hours)), c(1, 2))
 traj_long <- rbind(data.frame(donor = traj$donor, hours = traj$hours, lineage = "mono", score = traj$S_mono), data.frame(donor = traj$donor, hours = traj$hours, lineage = "nk", score = traj$S_nk))
 traj_long$lineage <- lineage_factor(traj_long$lineage)
@@ -513,7 +512,7 @@ uses("hcd_control_wells", "stimulated/endpoints/hcd_control_wells.csv", "stimula
 scenario_names <- c(panel_only = "Panel induced only", broad_mono_programme = "30% of genes induced in monocytes", lineage_total_rna = "Monocytes have 2× total RNA",
                     stim_total_rna_mono = "IFN-β raises monocyte total RNA 1.5×", nk_shallow_libraries = "NK libraries 10× shallower")
 estimand_names <- c(bias_vs_absolute = "Absolute per cell", bias_vs_relative = "Relative to transcriptome", bias_vs_unchanged_reference = "Relative to unchanged genes")
-nsim <- rd(state, "normalisation", "simulation_summary.csv")
+nsim <- rd(state, "endpoints", "simulation_summary.csv")
 stopifnot(setequal(nsim$scenario, names(scenario_names)), setequal(nsim$method, names(norm_names)))
 bias <- do.call(rbind, lapply(names(estimand_names), function(e) data.frame(scenario = nsim$scenario, method = nsim$method, estimand = estimand_names[[e]], bias = nsim[[e]])))
 bias$scenario <- factor(scenario_names[bias$scenario], scenario_names); bias$method <- factor(norm_names[bias$method], rev(norm_names))
@@ -536,13 +535,13 @@ figure$gse181897_design <- ggplot(design, aes(pool, donor, fill = condition)) + 
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), legend.position = "right")
 uses("gse181897_design", "stimulated/gse181897/design_donor_condition_pool.csv")
 
-slope_strip <- setNames(sprintf("%s: slope %.2f (%.2f to %.2f)", LINEAGE[cv$lineage], cv$slope, cv$slope_lower, cv$slope_upper), LINEAGE[cv$lineage])
+slope_strip <- setNames(gsub("-0", "−0", sprintf("%s: slope %.2f (%.2f to %.2f)", LINEAGE[cv$lineage], cv$slope, cv$slope_lower, cv$slope_upper)), LINEAGE[cv$lineage])
 beta_wide <- transform(levels_beta, lineage = lineage_factor(lineage))
 figure$gse181897_endpoint_slopes <- ggplot(beta_wide, aes(B, S, colour = lineage)) +
   geom_abline(linewidth = 0.3, linetype = "dashed", colour = PAL[["secondary"]]) +
   geom_smooth(method = "lm", formula = y ~ x, se = TRUE, linewidth = 0.4, fill = PAL[["grid"]]) + geom_point(size = 0.8) +
   facet_wrap(~lineage, nrow = 1, scales = "free", labeller = as_labeller(slope_strip)) + scale_colour_manual(values = LINEAGE_COLOURS, guide = "none") +
-  labs(x = "Untreated score B (log₂ CPM)", y = "IFN-β score S (log₂ CPM)") + theme_publication()
+  labs(x = bquote("Untreated score" ~ italic(B) ~ "(log₂ CPM)"), y = bquote("IFN-β score" ~ italic(S) ~ "(log₂ CPM)")) + theme_publication()
 uses("gse181897_endpoint_slopes", "stimulated/gse181897/levels_panel_ifnb_halves.csv", "stimulated/gse181897/convergence_panel_ifnb_measurement_aware.csv")
 
 xc <- audit("cross_cytokine_convergence")
@@ -553,10 +552,10 @@ xc$lineage <- lineage_factor(xc$lineage)
 figure$convergence_vs_induction <- ggplot(xc, aes(mean_R, C, colour = lineage, shape = programme)) + ref_line(axis = "y") +
   geom_errorbar(aes(ymin = C_lower, ymax = C_upper), width = 0, linewidth = 0.3, alpha = 0.6) + geom_point(size = 1.4, stroke = 0.5, fill = "white") +
   ggrepel::geom_text_repel(data = function(d) d[d$programme == "Ten-gene ISG panel", ], aes(label = stimulus), size = 6 / .pt, family = FONT, seed = 1,
-                           min.segment.length = 0.2, segment.size = 0.2, box.padding = 0.3, show.legend = FALSE) +
+                           min.segment.length = 0.2, segment.size = 0.2, box.padding = 0.5, point.padding = 0.2, max.overlaps = Inf, show.legend = FALSE) +
   scale_colour_manual(values = LINEAGE_COLOURS) + scale_shape_manual(values = c("Ten-gene ISG panel" = 16, "Cognate programme" = 21)) +
   guides(colour = guide_legend(order = 1), shape = guide_legend(order = 2)) +
-  labs(x = "Mean induction R (log₂)", y = AXIS$convergence) + theme_publication() + theme(legend.box = "vertical", legend.spacing.y = unit(0, "pt"))
+  labs(x = bquote("Mean induction" ~ italic(R) ~ "(log₂)"), y = AXIS$convergence) + theme_publication() + theme(legend.box = "vertical", legend.spacing.y = unit(0, "pt"))
 uses("convergence_vs_induction", "stimulated/gse181897/cross_cytokine_convergence.csv")
 
 vr_lin <- subset(endpoint("variance_ratios"), transformation == "prior2" & gene_set == "panel_10" & ratio %in% c("V_mono", "V_nk"))
@@ -601,7 +600,7 @@ k1_long <- rbind(data.frame(k1[, c("lineage", "condition", "term")], panel = "IS
 k1_long$lineage <- lineage_factor(k1_long$lineage)
 k1_long$panel <- factor(k1_long$panel, c("ISG panel", "Matched random panels (median)"))
 figure$panel_vs_random_decomposition <- ggplot(k1_long, aes(condition, pmax(value, 1e-4), colour = panel, group = panel)) +
-  geom_line(linewidth = 0.4) + geom_point(size = 1.2) + facet_grid(term ~ lineage, scales = "free_y") + scale_y_log10() +
+  geom_line(linewidth = 0.4) + geom_point(size = 1.2) + facet_grid(term ~ lineage, scales = "free_y") + scale_y_log10(labels = function(x) vapply(x, format, "", scientific = FALSE)) +
   scale_colour_manual(values = c(PAL[["primary"]], PAL[["reference"]])) +
   labs(x = NULL, y = "Contribution to score variance (log₂ CPM²)") + theme_publication() + paired_theme
 uses("panel_vs_random_decomposition", "stimulated/measurement/phase6_decomposition_vs_K1.csv")
@@ -756,42 +755,11 @@ collections <- list(
        purpose = "Specification and subtype sensitivity of the lineage contrast"),
   list(name = "ligand_specificity", tier = "supplementary", panels = c("ligand_contrasts", "ligand_induction"), width = 183, height = 80,
        layout = function(p) assemble_collection(p, widths = c(1.2, 1)),
-       purpose = "The Cytokine Dictionary contrast by cytokine, with the induction that makes it interpretable"),
-  list(name = "hic2026", tier = "poster", panels = c("induction_contrast_schematic", "monocyte_nk_contrast", "fixed_offset_sensitivity", "time_course_contrast"),
-       width = 183, height = 175, layout = function(p) { p[[2]] <- free(p[[2]]); assemble_collection(p, design = "AA\nBB\nCD", heights = c(0.45, 1, 1), guides = "collect") & theme(legend.position = "bottom") },
-       purpose = "HIC 2026 poster results: contrast definition, cross-cohort contrast, analytical sensitivity and time course")
+       purpose = "The Cytokine Dictionary contrast by cytokine, with the induction that makes it interpretable")
 )
 
 stopifnot(setequal(names(figure), individual$name), all(unlist(lapply(collections, `[[`, "panels")) %in% individual$name),
           all(vapply(figure, function(g) all(vapply(c("title", "subtitle", "caption"), function(k) is.null(g$labels[[k]]), TRUE)), TRUE)))
-
-if (SBS) {
-  zoom <- c(donor_scores_untreated_ifnb = 0.85, whole_blood_scores = 0.85, resting_coordination = 0.85, variance_reduction_components = 0.85,
-            ifn_route_schematic = 0.85, variance_reduction_estimators = 0.97, ifnb_r848_variance_ratio = 0.9, monocyte_nk_contrast = 0.8)
-  save_sbs <- function(plot, name, width, height) {
-    z <- if (name %in% names(zoom)) zoom[[name]] else 0.7
-    save_publication_figure(plot, file.path(OUT, "poster", name), width * z, height * 0.9, dpi = 600 / z)
-  }
-  figure <- lapply(figure, function(g) {
-    if (!is.null(g$labels$x)) g$labels$x <- sub(" \\(", "\n(", g$labels$x)
-    if (inherits(g$facet, "FacetWrap")) g$facet$params$labeller <- label_wrap_gen(22)
-    g
-  })
-  collections <- Filter(function(k) k$name %in% c("context_dependence", "stimulated_state_convergence", "ifnb_r848_comparison", "resting_covariance"), collections)
-  for (n in c(unlist(lapply(collections, `[[`, "panels")), "whole_blood_scores", "ifn_route_schematic")) {
-    f <- individual[individual$name == n, ]
-    save_sbs(figure[[n]], n, f$width, f$height)
-  }
-  for (k in collections) {
-    if (k$name == "stimulated_state_convergence") {
-      k$layout <- function(p) assemble_collection(p, ncol = 1, heights = c(1, 1.5))
-      k$height <- 185
-    }
-    save_sbs(k$layout(figure[k$panels]), k$name, k$width, k$height)
-  }
-  source("analysis/figures/poster_sbs.R")
-  quit(save = "no")
-}
 
 manifest <- list()
 for (i in seq_len(nrow(individual))) {
