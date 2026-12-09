@@ -12,7 +12,7 @@ Random number generation:
  Sample:  Rejection 
  
 locale:
-[1] en_SG/en_SG/en_SG/C/en_SG/en_SG
+[1] C.UTF-8/UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
 
 time zone: Asia/Singapore
 tzcode source: internal

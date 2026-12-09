@@ -1,6 +1,6 @@
 "gene_set","source","n_symbols"
 "panel_10","analysis/inputs/core_isgs.tsv",10
-"hallmark_ifna_minus_panel_88","analysis/hallmark/eligible_genes.tsv (in_core FALSE)",88
+"hallmark_ifna_minus_panel_88","analysis/synthesis/eligible_genes.tsv (in_core FALSE)",88
 "hallmark_ifng_200","analysis/inputs/hallmark_ifng.tsv",200
 "hallmark_ifng_minus_ifna","hallmark_ifng minus hallmark_ifna and panel",124
 "housekeeping_10","fixed list (as in HIRISA batch analysis)",10

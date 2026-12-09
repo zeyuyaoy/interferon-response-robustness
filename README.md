@@ -1,5 +1,7 @@
 ### Analytical and experimental sensitivity of type I interferon response comparisons
 
+[![DOI](https://zenodo.org/badge/github/1448319068.svg)](https://doi.org/10.5281/zenodo.24545861)
+
 #### Summary
 
 We reanalysed seven public human blood transcriptomic datasets to determine how untreated expression, count offsets, gene-set composition, sample preparation, sequencing depth, stimulation duration, ligand dosing and plate layout affect comparisons of type I interferon responses.
